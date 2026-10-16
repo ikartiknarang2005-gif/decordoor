@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decordoor | Beautiful Balloon Decorations for Every Celebration</title>
+  <meta name="description" content="Discover thoughtfully styled balloon decorations for birthdays, anniversaries, welcome-home surprises and baby showers with Decordoor." />
+  <meta property="og:title" content="Decordoor | Beautiful Balloon Decorations for Every Celebration" />
+  <meta property="og:description" content="Discover thoughtfully styled balloon decorations for birthdays, anniversaries, welcome-home surprises and baby showers with Decordoor." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://decordoor.in/" />
+  <meta property="og:image" content="images/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header id="navbar" class="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="#" class="wordmark" aria-label="Decordoor Home">
+        <span class="wordmark-deco">decor</span><span class="wordmark-door">door</span>
+      </a>
+      <nav class="nav-links" role="navigation" aria-label="Main navigation">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#gallery" class="nav-link">Our Work</a>
+        <a href="#occasions" class="nav-link">Occasions</a>
+        <a href="#packages" class="nav-link">Packages</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <a href="#booking" class="btn-nav-cta">Plan Your Celebration</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+      <button class="mobile-close" id="mobile-close" aria-label="Close menu">&#x2715;</button>
+      <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation links">
+        <a href="#" class="mobile-nav-link">Home</a>
+        <a href="#gallery" class="mobile-nav-link">Our Work</a>
+        <a href="#occasions" class="mobile-nav-link">Occasions</a>
+        <a href="#packages" class="mobile-nav-link">Packages</a>
+        <a href="#testimonials" class="mobile-nav-link">Reviews</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+      </nav>
+      <a href="#booking" class="btn-primary mobile-cta">Plan Your Celebration</a>
+    </div>
+    <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  </header>
+
+  <section class="hero-scroll-track" id="hero" aria-label="Decordoor Hero Celebration Experience">
+    <div class="hero-sticky-stage" id="hero-stage">
+      
+      <!-- Luxury 250-Frame Canvas Engine -->
+      <canvas id="hero-canvas" class="hero-canvas" aria-label="Decordoor signature balloon animation sequence"></canvas>
+      
+      <!-- Dynamic Atmospheric Overlays -->
+      <div class="hero-canvas-overlay" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-scrim-panel" aria-hidden="true"></div>
+
+      <!-- Hero Narrative Stages (Crossfades seamlessly with scroll progress) -->
+      <div class="hero-stage-content">
+        
+        <!-- STEP 1: 0% - 30% Progress (Atmosphere / Hero Intro) -->
+        <div class="hero-step-panel step-1 is-active" id="hero-step-1" data-step="1">
+          <div class="hero-step-inner">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span class="hero-badge-text">THE ART OF CELEBRATION</span>
+            </div>
+            <h1 class="hero-headline">
+              <span class="headline-line">Make Every</span>
+              <span class="headline-line hero-italic">Moment</span>
+              <span class="headline-line">Feel Extraordinary.</span>
+            </h1>
+            <p class="hero-subtext">From intimate birthday surprises to beautifully styled celebrations, we turn your special moments into memories worth holding on to.</p>
+            <div class="hero-ctas">
+              <a href="#booking" class="btn-primary" id="hero-cta-primary">Plan Your Celebration</a>
+              <a href="#gallery" class="btn-secondary-light" id="hero-cta-secondary">Explore Our Work</a>
+            </div>
+            <div class="hero-detail-card">
+              <div class="hero-detail-dot"></div>
+              <p class="hero-detail-text">Thoughtfully styled.<br/>Beautifully remembered.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: 35% - 65% Progress (Atmosphere Unveiling) -->
+        <div class="hero-step-panel step-2" id="hero-step-2" data-step="2">
+          <div class="hero-step-inner">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span class="hero-badge-text">BESPOKE ARCHITECTURE</span>
+            </div>
+            <h2 class="hero-headline">
+              <span class="headline-line">Where Every Space</span>
+              <span class="headline-line hero-italic">Transmutes</span>
+              <span class="headline-line">Into Wonder.</span>
+            </h2>
+            <p class="hero-subtext">Handcrafted organic garlands, metallic tones, and ambient candlelight sculpted to elevate milestone moments.</p>
+            <div class="hero-features-chips">
+              <span class="hero-chip">&#x2726; Signature Chrome Balloons</span>
+              <span class="hero-chip">&#x2726; Warm Candlelight Accents</span>
+              <span class="hero-chip">&#x2726; Tailored Color Grading</span>
+            </div>
+            <div class="hero-ctas">
+              <a href="#occasions" class="btn-secondary-light">Explore Occasion Styles</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: 70% - 100% Progress (Grand Lounge Reveal & CTA) -->
+        <div class="hero-step-panel step-3" id="hero-step-3" data-step="3">
+          <div class="hero-step-inner">
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span class="hero-badge-text">READY FOR YOUR CELEBRATION</span>
+            </div>
+            <h2 class="hero-headline">
+              <span class="headline-line">Your Vision.</span>
+              <span class="headline-line hero-italic">Masterfully</span>
+              <span class="headline-line">Brought to Life.</span>
+            </h2>
+            <p class="hero-subtext">Let us curate an unforgettable setting for your loved ones. Experience celebration styling at its highest standard.</p>
+            <div class="hero-ctas">
+              <a href="#booking" class="btn-primary">Reserve Your Celebration</a>
+              <a href="#packages" class="btn-secondary-light">Browse Packages</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Minimalist Bottom Scroll Cue (Centered, with ample breathing room) -->
+      <div class="hero-bottom-bar" aria-hidden="true">
+        <a href="#occasions" class="hero-scroll-cue" id="hero-scroll-cue" aria-label="Scroll to unfold">
+          <span class="hero-mouse-pill">
+            <span class="hero-mouse-wheel"></span>
+          </span>
+          <span class="hero-scroll-label">SCROLL TO UNFOLD</span>
+        </a>
+      </div>
+
+      <!-- Hairline Progress Line at Bottom Edge -->
+      <div class="hero-progress-track" aria-hidden="true">
+        <div class="hero-progress-bar" id="hero-progress-bar"></div>
+      </div>
+
+      <!-- Discreet Loading Bar during frame caching -->
+      <div class="hero-preload-line" id="hero-preload-line" aria-hidden="true"></div>
+
+    </div>
+  </section>
+
+  <section class="occasions-section" id="occasions" aria-labelledby="occasions-heading">
+    <div class="section-container">
+      <div class="section-header centered">
+        <h2 class="section-heading" id="occasions-heading">Every Occasion Has Its Own Kind of Magic.</h2>
+        <p class="section-subtext">From joyful birthdays to heartfelt surprises, discover decoration styles designed around the moments that matter most.</p>
+      </div>
+      <div class="occasions-grid">
+        <article class="occasion-card" tabindex="0" aria-label="Birthday decorations">
+          <div class="occasion-image-wrap">
+            <img src="images/birthday.jpg" alt="Elegant birthday balloon decoration with rose gold and gold foil balloons in a warm interior" class="occasion-img" loading="lazy" />
+            <div class="occasion-img-overlay"></div>
+          </div>
+          <div class="occasion-info">
+            <h3 class="occasion-title">Birthdays</h3>
+            <p class="occasion-desc">Make their day feel truly special.</p>
+            <a href="#booking" class="occasion-link" aria-label="Enquire about birthday decorations">Enquire Now <span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </article>
+        <article class="occasion-card" tabindex="0" aria-label="Anniversary decorations">
+          <div class="occasion-image-wrap">
+            <img src="images/anniversary.jpg" alt="Romantic anniversary decoration with red and gold balloons and candlelit table setting" class="occasion-img" loading="lazy" />
+            <div class="occasion-img-overlay"></div>
+          </div>
+          <div class="occasion-info">
+            <h3 class="occasion-title">Anniversaries</h3>
+            <p class="occasion-desc">Celebrate your story, beautifully.</p>
+            <a href="#booking" class="occasion-link" aria-label="Enquire about anniversary decorations">Enquire Now <span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </article>
+        <article class="occasion-card" tabindex="0" aria-label="Welcome home decorations">
+          <div class="occasion-image-wrap">
+            <img src="images/welcome-home.jpg" alt="Cheerful welcome home balloon arch over a doorway with warm yellow and coral balloons" class="occasion-img" loading="lazy" />
+            <div class="occasion-img-overlay"></div>
+          </div>
+          <div class="occasion-info">
+            <h3 class="occasion-title">Welcome Home</h3>
+            <p class="occasion-desc">Turn coming home into a moment to remember.</p>
+            <a href="#booking" class="occasion-link" aria-label="Enquire about welcome home decorations">Enquire Now <span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </article>
+        <article class="occasion-card" tabindex="0" aria-label="Baby shower decorations">
+          <div class="occasion-image-wrap">
+            <img src="images/baby-shower.jpg" alt="Dreamy baby shower balloon garland in soft pastel mint, yellow and blush tones" class="occasion-img" loading="lazy" />
+            <div class="occasion-img-overlay"></div>
+          </div>
+          <div class="occasion-info">
+            <h3 class="occasion-title">Baby Showers</h3>
+            <p class="occasion-desc">Welcome new beginnings with thoughtful details.</p>
+            <a href="#booking" class="occasion-link" aria-label="Enquire about baby shower decorations">Enquire Now <span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+    <div class="section-container">
+      <div class="section-header">
+        <p class="section-eyebrow">SELECTED CELEBRATIONS</p>
+        <h2 class="section-heading" id="gallery-heading">Beautifully Styled.<br/><em>Uniquely Yours.</em></h2>
+        <p class="section-subtext">Every space has potential. Every celebration has a story. Discover the details that bring them together.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item gallery-item--large" tabindex="0" role="img" aria-label="Elegant balloon arch installation for an event entrance">
+          <div class="gallery-img-wrap">
+            <img src="images/gallery-arch.jpg" alt="Stunning organic balloon arch with white, champagne, blush and sage green balloons framing an elegant entrance" loading="lazy" class="gallery-img" />
+          </div>
+          <figcaption class="gallery-caption">Balloon Arch &middot; Signature Installation</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--tall" tabindex="0" role="img" aria-label="Birthday balloon arrangement">
+          <div class="gallery-img-wrap">
+            <img src="images/birthday.jpg" alt="Premium birthday balloon arrangement with metallic rose gold and gold foil balloons" loading="lazy" class="gallery-img" />
+          </div>
+          <figcaption class="gallery-caption">Birthday &middot; Personalized Setup</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--wide" tabindex="0" role="img" aria-label="Anniversary celebration decoration">
+          <div class="gallery-img-wrap">
+            <img src="images/anniversary.jpg" alt="Romantic anniversary decoration with heart foil balloons and candlelit dining setup" loading="lazy" class="gallery-img" />
+          </div>
+          <figcaption class="gallery-caption">Anniversary &middot; Romantic Setting</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--square" tabindex="0" role="img" aria-label="Baby shower celebration decor">
+          <div class="gallery-img-wrap">
+            <img src="images/baby-shower.jpg" alt="Dreamy baby shower balloon garland with pastel tones and star foil balloons" loading="lazy" class="gallery-img" />
+          </div>
+          <figcaption class="gallery-caption">Baby Shower &middot; Soft Pastels</figcaption>
+        </figure>
+      </div>
+      <div class="gallery-cta-row">
+        <a href="#booking" class="btn-secondary">Plan Your Own Celebration</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       TESTIMONIALS SECTION (2-by-2 Horizontal Carousel)
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="testimonials-bg-deco" aria-hidden="true"></div>
+    <div class="section-container testimonials-container">
+
+      <div class="section-header centered">
+        <p class="section-eyebrow">VOICES OF JOY</p>
+        <h2 class="section-heading" id="testimonials-heading">What Our Clients <em>Say.</em></h2>
+        <p class="section-subtext">Hear from those who have experienced our exceptional services &mdash; every celebration crafted with heart and precision.</p>
+      </div>
+
+      <!-- Decorative large quote mark -->
+      <div class="testimonials-quote-mark" aria-hidden="true">&ldquo;</div>
+
+      <!-- Carousel Container -->
+      <div class="testimonials-carousel" id="testimonials-carousel">
+
+        <!-- Top Controls: Counter & Left/Right Arrows -->
+        <div class="testimonials-carousel-header">
+          <div class="testimonials-counter" id="testimonials-counter" aria-live="polite">
+            <span class="counter-num active" id="counter-current">01</span>
+            <span class="counter-divider">/</span>
+            <span class="counter-total">02</span>
+          </div>
+
+          <div class="testimonials-controls">
+            <button class="carousel-arrow prev" id="testimonials-prev" aria-label="Previous reviews">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel-arrow next" id="testimonials-next" aria-label="Next reviews">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Viewport & Slider Track (2 slides, each containing 2 reviews side-by-side) -->
+        <div class="testimonials-viewport" id="testimonials-viewport">
+          <div class="testimonials-track" id="testimonials-track">
+
+            <!-- SLIDE 1 (Pair 1: Rahul Mehra & Priya guglani) -->
+            <div class="testimonials-slide active" data-slide-index="0" role="group" aria-roledescription="slide" aria-label="1 of 2">
+              <div class="testimonials-pair">
+
+                <!-- Card 1: Rahul Mehra -->
+                <article class="testimonial-card" aria-label="Review by Rahul Mehra">
+                  <div class="testimonial-card-inner">
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                    </div>
+                    <blockquote class="testimonial-quote">
+                      &ldquo;Exceptional service! This company goes above and beyond to meet their customers&rsquo; needs. I couldn&rsquo;t be happier with the results.&rdquo;
+                    </blockquote>
+                    <div class="testimonial-divider" aria-hidden="true"></div>
+                    <div class="testimonial-author">
+                      <div class="testimonial-avatar-wrap">
+                        <img src="images/avatar-rahul.jpg" alt="Rahul Mehra" class="testimonial-avatar" loading="lazy" />
+                      </div>
+                      <div class="testimonial-author-info">
+                        <span class="testimonial-name">Rahul Mehra</span>
+                        <span class="testimonial-occasion">Birthday Celebration</span>
+                      </div>
+                      <div class="testimonial-verified" title="Verified client" aria-label="Verified client">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 2: Priya guglani -->
+                <article class="testimonial-card" aria-label="Review by Priya guglani">
+                  <div class="testimonial-card-inner">
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                    </div>
+                    <blockquote class="testimonial-quote">
+                      &ldquo;Outstanding quality and professionalism. I&rsquo;ve been a loyal customer for years and have never been disappointed.&rdquo;
+                    </blockquote>
+                    <div class="testimonial-divider" aria-hidden="true"></div>
+                    <div class="testimonial-author">
+                      <div class="testimonial-avatar-wrap">
+                        <img src="images/avatar-priya.jpg" alt="Priya guglani" class="testimonial-avatar" loading="lazy" />
+                      </div>
+                      <div class="testimonial-author-info">
+                        <span class="testimonial-name">Priya guglani</span>
+                        <span class="testimonial-occasion">Anniversary Celebration</span>
+                      </div>
+                      <div class="testimonial-verified" title="Verified client" aria-label="Verified client">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+
+            <!-- SLIDE 2 (Pair 2: Rohit Sharma & Samyukta) -->
+            <div class="testimonials-slide" data-slide-index="1" role="group" aria-roledescription="slide" aria-label="2 of 2">
+              <div class="testimonials-pair">
+
+                <!-- Card 3: Rohit Sharma -->
+                <article class="testimonial-card" aria-label="Review by Rohit Sharma">
+                  <div class="testimonial-card-inner">
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                    </div>
+                    <blockquote class="testimonial-quote">
+                      &ldquo;Reliable and trustworthy. I highly recommend this business to anyone looking for top-notch Balloon Decor services.&rdquo;
+                    </blockquote>
+                    <div class="testimonial-divider" aria-hidden="true"></div>
+                    <div class="testimonial-author">
+                      <div class="testimonial-avatar-wrap">
+                        <img src="images/avatar-rohit.jpg" alt="Rohit Sharma" class="testimonial-avatar" loading="lazy" />
+                      </div>
+                      <div class="testimonial-author-info">
+                        <span class="testimonial-name">Rohit Sharma</span>
+                        <span class="testimonial-occasion">Welcome Home Surprise</span>
+                      </div>
+                      <div class="testimonial-verified" title="Verified client" aria-label="Verified client">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Card 4: Samyukta -->
+                <article class="testimonial-card" aria-label="Review by Samyukta">
+                  <div class="testimonial-card-inner">
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                      <span class="star" aria-hidden="true">&#9733;</span>
+                    </div>
+                    <blockquote class="testimonial-quote">
+                      &ldquo;Impressive attention to detail and excellent communication. Working with this team has been a pleasure.&rdquo;
+                    </blockquote>
+                    <div class="testimonial-divider" aria-hidden="true"></div>
+                    <div class="testimonial-author">
+                      <div class="testimonial-avatar-wrap">
+                        <img src="images/avatar-samyukta.jpg" alt="Samyukta" class="testimonial-avatar" loading="lazy" />
+                      </div>
+                      <div class="testimonial-author-info">
+                        <span class="testimonial-name">Samyukta</span>
+                        <span class="testimonial-occasion">Baby Shower Decor</span>
+                      </div>
+                      <div class="testimonial-verified" title="Verified client" aria-label="Verified client">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Pagination Dots & Auto-play status -->
+        <div class="testimonials-pagination" id="testimonials-pagination" role="tablist" aria-label="Review slides">
+          <button class="pagination-dot active" role="tab" aria-selected="true" aria-label="View first 2 reviews" data-index="0">
+            <span class="dot-fill"></span>
+          </button>
+          <button class="pagination-dot" role="tab" aria-selected="false" aria-label="View next 2 reviews" data-index="1">
+            <span class="dot-fill"></span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="testimonials-trust-bar">
+        <div class="trust-stat">
+          <span class="trust-number">500+</span>
+          <span class="trust-label">Happy Clients</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-stat">
+          <span class="trust-number">5.0</span>
+          <span class="trust-label">Average Rating</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-stat">
+          <span class="trust-number">7+</span>
+          <span class="trust-label">Years of Joy</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="packages-section" id="packages" aria-labelledby="packages-heading">
+    <div class="section-container">
+      <div class="section-header centered">
+        <p class="section-eyebrow">FIND YOUR PERFECT SETUP</p>
+        <h2 class="section-heading" id="packages-heading">Something Beautiful<br/>for Every Budget.</h2>
+        <p class="section-subtext">Choose a style that feels right for your celebration, then make it your own with thoughtful personal touches.</p>
+        <p class="packages-note">Display prices are indicative. Final pricing may vary by location. Please enquire to confirm details for your area.</p>
+      </div>
+      <div class="packages-grid">
+        <article class="package-card" id="pkg-1">
+          <div class="package-image-wrap">
+            <img src="images/welcome-home.jpg" alt="Essential balloon decoration package with metallic balloons and ribbons" loading="lazy" class="package-img" />
+            <div class="package-tag">Essential</div>
+          </div>
+          <div class="package-body">
+            <div class="package-header-row">
+              <span class="package-number">Package 1</span>
+              <span class="package-price">&#8377;899</span>
+            </div>
+            <ul class="package-inclusions" aria-label="Package 1 inclusions">
+              <li>100 Metallic Balloons</li>
+              <li>Ribbons &amp; Colour Combinations</li>
+              <li>Happy Birthday Foil Balloon</li>
+            </ul>
+            <div class="package-actions">
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20Package%201%20and%20would%20love%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="pkg-1-wa" aria-label="Enquire about Package 1 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Enquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="package-card package-card--featured" id="pkg-5">
+          <div class="package-image-wrap">
+            <img src="images/birthday.jpg" alt="Classic birthday balloon decoration package with foil balloons and fairy lights" loading="lazy" class="package-img" />
+            <div class="package-tag">Classic</div>
+            <div class="package-popular-badge">Popular Choice</div>
+          </div>
+          <div class="package-body">
+            <div class="package-header-row">
+              <span class="package-number">Package 5</span>
+              <span class="package-price">&#8377;2,199</span>
+            </div>
+            <ul class="package-inclusions" aria-label="Package 5 inclusions">
+              <li>200 Metallic Balloons</li>
+              <li>Happy Birthday Foil Balloon</li>
+              <li>Star Foil Balloons</li>
+              <li>Fairy Lights</li>
+              <li>Personalized Lettering</li>
+            </ul>
+            <div class="package-actions">
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20Package%205%20and%20would%20love%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="pkg-5-wa" aria-label="Enquire about Package 5 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Enquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="package-card" id="pkg-8">
+          <div class="package-image-wrap">
+            <img src="images/gallery-arch.jpg" alt="Signature premium balloon arch package with ring setup and neon birthday light" loading="lazy" class="package-img" />
+            <div class="package-tag">Signature</div>
+          </div>
+          <div class="package-body">
+            <div class="package-header-row">
+              <span class="package-number">Package 8</span>
+              <span class="package-price">&#8377;4,300</span>
+            </div>
+            <ul class="package-inclusions" aria-label="Package 8 inclusions">
+              <li>250&ndash;300 Metallic Balloons</li>
+              <li>Ring Setup</li>
+              <li>Happy Birthday Neon Light</li>
+              <li>Happy Birthday Foil Balloon</li>
+              <li>Fairy Lights &amp; Ribbons</li>
+            </ul>
+            <div class="package-actions">
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20Package%208%20and%20would%20love%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="pkg-8-wa" aria-label="Enquire about Package 8 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Enquire on WhatsApp
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="packages-footer">
+        <p class="packages-footer-note">Nine packages available in total. Optional extras include custom alphabet &amp; digit balloons, fairy lights, and rose petals. <span class="packages-location-note">Prices may vary by location &mdash; please verify when enquiring.</span></p>
+        <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20planning%20a%20celebration%20and%20would%20love%20to%20know%20more%20about%20all%20your%20packages." target="_blank" rel="noopener noreferrer" class="btn-primary" id="all-packages-cta">View All Packages</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about" aria-labelledby="about-heading">
+    <div class="about-inner">
+      <div class="about-image-side">
+        <div class="about-image-frame">
+          <img src="images/hero.jpg" alt="A beautifully styled celebration space with an elegant balloon arch installation" loading="lazy" class="about-img" />
+        </div>
+        <div class="about-detail-block">
+          <span class="about-year">Since</span>
+          <span class="about-year-num">2019</span>
+        </div>
+      </div>
+      <div class="about-content-side">
+        <p class="section-eyebrow">THE STORY BEHIND THE DETAILS</p>
+        <h2 class="section-heading about-heading" id="about-heading">More Than Decorations.<br/><em>Moments That Stay With You.</em></h2>
+        <p class="about-body">We believe the smallest details can make the biggest difference. A thoughtfully styled space, a favourite colour, a personal touch &mdash; together, they turn an ordinary day into something worth remembering.</p>
+        <p class="about-body">Since 2019, we've been crafting celebrations that feel exactly right &mdash; not just for the occasion, but for the person at the centre of it.</p>
+        <div class="about-values">
+          <div class="about-value">
+            <span class="about-value-icon" aria-hidden="true">&#9670;</span>
+            <span>Thoughtful design for every occasion</span>
+          </div>
+          <div class="about-value">
+            <span class="about-value-icon" aria-hidden="true">&#9670;</span>
+            <span>Personalized to your vision and taste</span>
+          </div>
+          <div class="about-value">
+            <span class="about-value-icon" aria-hidden="true">&#9670;</span>
+            <span>Crafted with care, every single time</span>
+          </div>
+        </div>
+        <a href="#booking" class="btn-outline" id="about-story-link">Discover Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-section" id="booking" aria-labelledby="booking-heading">
+    <div class="booking-inner">
+      <div class="booking-content">
+        <p class="section-eyebrow light">LET'S CREATE SOMETHING BEAUTIFUL</p>
+        <h2 class="booking-heading" id="booking-heading">Have a Moment Worth Celebrating?</h2>
+        <p class="booking-subtext">Tell us what you're celebrating. We'll help you explore a decoration that feels right for your occasion.</p>
+        <div class="booking-ctas">
+          <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20planning%20a%20celebration%20and%20would%20love%20to%20know%20more%20about%20your%20decoration%20packages." target="_blank" rel="noopener noreferrer" class="btn-light" id="booking-plan-cta">Let's Plan It</a>
+        </div>
+        <p class="booking-contact">Or call us: <a href="tel:+919729170785" class="booking-phone" aria-label="Call Decordoor at +91 97291 70785">+91 97291 70785</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="wordmark footer-wordmark" aria-label="Decordoor Back to top">
+          <span class="wordmark-deco">decor</span><span class="wordmark-door">door</span>
+        </a>
+        <p class="footer-tagline-text">Thoughtfully styled celebrations.<br/>From the moment you say yes to a date.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-nav-title">Explore</p>
+        <a href="#" class="footer-link">Home</a>
+        <a href="#gallery" class="footer-link">Our Work</a>
+        <a href="#occasions" class="footer-link">Occasions</a>
+        <a href="#packages" class="footer-link">Packages</a>
+        <a href="#testimonials" class="footer-link">Reviews</a>
+        <a href="#about" class="footer-link">About</a>
+      </nav>
+      <div class="footer-occasions">
+        <p class="footer-nav-title">Occasions</p>
+        <a href="#occasions" class="footer-link">Birthdays</a>
+        <a href="#occasions" class="footer-link">Anniversaries</a>
+        <a href="#occasions" class="footer-link">Welcome Home</a>
+        <a href="#occasions" class="footer-link">Baby Showers</a>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-nav-title">Get in Touch</p>
+        <a href="tel:+919729170785" class="footer-link footer-phone" aria-label="Call Decordoor">+91 97291 70785</a>
+        <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20planning%20a%20celebration%20and%20would%20love%20to%20know%20more%20about%20your%20decoration%20packages." target="_blank" rel="noopener noreferrer" class="footer-wa-btn" aria-label="Chat with Decordoor on WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <p class="footer-location">Service locations to be confirmed with client before launch.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 Decordoor. All rights reserved.</p>
+      <p class="footer-legal">Prices shown are indicative and subject to change. Please confirm details when enquiring.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
