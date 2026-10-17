@@ -67,22 +67,114 @@
     }
   });
 
-  // ── SMOOTH ANCHOR SCROLLING ───────────────────────────────
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      const target = this.getAttribute('href');
-      if (target === '#') return; // home anchor — do nothing special
+  // ── SMOOTH SCROLLING & NAVIGATION LOGIC ───────────────────
+  function getHeaderOffset() {
+    const nav = document.getElementById('navbar');
+    return (nav ? nav.offsetHeight : 76) + 16;
+  }
 
-      const el = document.querySelector(target);
-      if (!el) return;
+  function smoothScrollTo(element, updateHash) {
+    if (!element) return;
+    if (typeof element.scrollIntoView === 'function') {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      const offset = getHeaderOffset();
+      const top = element.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+    if (updateHash && element.id && history.pushState) {
+      history.pushState(null, '', '#' + element.id);
+    }
+  }
 
-      e.preventDefault();
-      const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h') || '76', 10);
-      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  function isCurrentPageHome() {
+    const p = window.location.pathname.toLowerCase();
+    return p.endsWith('index.html') || p.endsWith('/') || !p.includes('.html');
+  }
 
-      window.scrollTo({ top, behavior: 'smooth' });
-    });
+  function findTargetElement(id) {
+    if (!id) return null;
+    let el = document.getElementById(id);
+    if (!el && id === 'booking') el = document.getElementById('plan-your-celebration');
+    if (!el && id === 'plan-your-celebration') el = document.getElementById('booking');
+    return el;
+  }
+
+  // Intercept in-page and homepage section clicks
+  document.addEventListener('click', function (e) {
+    const anchor = e.target.closest('a');
+    if (!anchor) return;
+
+    const href = anchor.getAttribute('href');
+    if (!href) return;
+
+    // Direct hash on current page
+    if (href.startsWith('#')) {
+      if (href === '#') {
+        if (isCurrentPageHome()) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+      const targetId = href.slice(1);
+      const targetEl = findTargetElement(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        if (mobileMenu && mobileMenu.classList.contains('open')) {
+          closeMenu();
+        }
+        smoothScrollTo(targetEl, true);
+      }
+      return;
+    }
+
+    // Link pointing to index.html#section while already on index.html
+    if (isCurrentPageHome() && (href.startsWith('index.html#') || href.startsWith('./index.html#') || href.startsWith('/#'))) {
+      const parts = href.split('#');
+      const targetId = parts[1];
+      const targetEl = findTargetElement(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        if (mobileMenu && mobileMenu.classList.contains('open')) {
+          closeMenu();
+        }
+        smoothScrollTo(targetEl, true);
+      }
+    }
   });
+
+  // Handle incoming hash on page load (e.g. index.html#occasions or index.html#plan-your-celebration)
+  function handleInitialHash() {
+    if (!window.location.hash) return;
+    const hash = window.location.hash.slice(1);
+    const targetEl = findTargetElement(hash);
+    if (targetEl) {
+      setTimeout(function () {
+        smoothScrollTo(targetEl, false);
+      }, 180);
+    }
+  }
+
+  if (document.readyState === 'complete') {
+    handleInitialHash();
+  } else {
+    window.addEventListener('load', handleInitialHash);
+  }
+
+  // Browser back/forward button hash changes
+  window.addEventListener('popstate', function () {
+    if (window.location.hash) {
+      const hash = window.location.hash.slice(1);
+      const targetEl = findTargetElement(hash);
+      if (targetEl) {
+        smoothScrollTo(targetEl, false);
+      }
+    } else if (isCurrentPageHome()) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
 
   // ── SCROLL REVEAL (Intersection Observer) ─────────────────
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -128,13 +220,9 @@
     item.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        // Future: open lightbox here
-        // For now, scroll to booking
-        const booking = document.getElementById('booking');
+        const booking = findTargetElement('plan-your-celebration') || findTargetElement('booking');
         if (booking) {
-          const offset = 76;
-          const top = booking.getBoundingClientRect().top + window.scrollY - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
+          smoothScrollTo(booking, true);
         }
       }
     });
@@ -164,15 +252,15 @@
     const preloadLine = document.getElementById('hero-preload-line');
     const stepPanels = document.querySelectorAll('.hero-step-panel');
 
-    const TOTAL_FRAMES = 250;
+    const TOTAL_FRAMES = 270;
     const FRAME_URL_PREFIX = 'images/hero-frames/ezgif-frame-';
     const FRAME_URL_SUFFIX = '.jpg';
 
-    // Source image dimensions (active picture without 110px letterbox bars)
-    const SRC_W = 1920;
-    const SRC_H = 1080;
-    const CROP_TOP = 110;
-    const CROP_H = 860; // 1080 - 110 - 110 = 860 active content area
+    // Source image dimensions (active picture without letterbox bars)
+    const SRC_W = 1280;
+    const SRC_H = 720;
+    const CROP_TOP = 0;
+    const CROP_H = 720;
 
     const images = new Array(TOTAL_FRAMES);
     const isLoaded = new Array(TOTAL_FRAMES).fill(false);
@@ -274,7 +362,7 @@
       let newStep = 1;
       if (progress >= 0.66) {
         newStep = 3;
-      } else if (progress >= 0.32) {
+      } else if (progress >= 0.30) {
         newStep = 2;
       } else {
         newStep = 1;
@@ -369,14 +457,14 @@
       const queue = [];
       const enqueued = new Set([0]);
 
-      for (let i = 1; i <= 30; i++) {
+      for (let i = 1; i <= 35; i++) {
         if (!enqueued.has(i)) {
           queue.push(i);
           enqueued.add(i);
         }
       }
 
-      for (let i = 35; i < TOTAL_FRAMES; i += 5) {
+      for (let i = 40; i < TOTAL_FRAMES; i += 5) {
         if (!enqueued.has(i)) {
           queue.push(i);
           enqueued.add(i);
@@ -453,35 +541,71 @@
     yearEl.textContent = yearEl.textContent.replace(/\d{4}/, currentYear);
   }
 
-  // ── ACTIVE NAV LINK (highlight on scroll) ─────────────────
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
+  // ── ACTIVE NAV LINK MANAGEMENT ───────────────────────────
+  if (isCurrentPageHome()) {
+    const occasionsSec = document.getElementById('occasions');
+    const homeLinks = document.querySelectorAll('.nav-link[href="index.html"], .nav-link[href="#"]');
+    const occLinks = document.querySelectorAll('.nav-link[href="#occasions"], .nav-link[href="index.html#occasions"]');
 
-  function updateActiveLink() {
-    const scrollPos = window.scrollY + 120;
-
-    sections.forEach(function (section) {
-      const top    = section.offsetTop;
-      const height = section.offsetHeight;
-      const id     = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(function (link) {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + id) {
-            link.classList.add('active');
-          }
-        });
+    function updateHomeActiveNav() {
+      const scrollPos = window.scrollY + 140;
+      if (occasionsSec) {
+        const top = occasionsSec.offsetTop;
+        const bottom = top + occasionsSec.offsetHeight;
+        if (scrollPos >= top && scrollPos < bottom) {
+          homeLinks.forEach(l => l.classList.remove('active'));
+          occLinks.forEach(l => l.classList.add('active'));
+          return;
+        }
       }
-    });
+      occLinks.forEach(l => l.classList.remove('active'));
+      homeLinks.forEach(l => l.classList.add('active'));
+    }
+
+    window.addEventListener('scroll', updateHomeActiveNav, { passive: true });
+    updateHomeActiveNav();
   }
 
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  // ── DEDICATED PAGES FILTER CONTROLS (Gallery & Reviews) ───
+  (function initFilterControls() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    if (filterButtons.length === 0) return;
 
-  // ── NAV ACTIVE LINK STYLE ─────────────────────────────────
-  const style = document.createElement('style');
-  style.textContent = '.nav-link.active { color: var(--burgundy); }';
-  document.head.appendChild(style);
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', function () {
+        const filterCategory = this.getAttribute('data-filter');
+        const filterGroup = this.closest('.filter-nav');
+        if (!filterGroup) return;
+
+        filterGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        // Filter gallery or reviews items
+        const items = document.querySelectorAll('[data-category]');
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const itemCat = item.getAttribute('data-category');
+          if (filterCategory === 'all' || itemCat === filterCategory || (itemCat && itemCat.includes(filterCategory))) {
+            item.style.display = '';
+            visibleCount++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        // Toggle empty state if present
+        const emptyState = document.querySelector('.reviews-empty-state');
+        if (emptyState) {
+          if (visibleCount === 0) {
+            emptyState.classList.add('active');
+          } else {
+            emptyState.classList.remove('active');
+          }
+        }
+      });
+    });
+  })();
 
   // ── TESTIMONIALS 2-BY-2 HORIZONTAL CAROUSEL ───────────────
   (function initTestimonialsCarousel() {

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decoration Packages &amp; Verified Pricing | Decordoor</title>
+  <meta name="description" content="Explore verified celebration decoration packages by Decordoor. Serving Mumbai and Pune with beautiful balloon setups for birthdays, anniversaries, baby showers and more." />
+  <meta property="og:title" content="Decoration Packages &amp; Verified Pricing | Decordoor" />
+  <meta property="og:description" content="Explore verified celebration decoration packages by Decordoor. Serving Mumbai and Pune." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/birthday.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .city-overlay{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1C1A1E 0%,#2E2B30 50%,#3a2830 100%);padding:1.5rem;transition:opacity .55s cubic-bezier(.16,1,.3,1),visibility .55s}
+    .city-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .city-modal{background:#FFFDF9;border-radius:20px;padding:3rem 2.5rem 2.75rem;max-width:480px;width:100%;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.45),0 0 0 1px rgba(200,164,107,.3);animation:modalPop .55s cubic-bezier(.16,1,.3,1) both}
+    @keyframes modalPop{from{transform:scale(.88) translateY(28px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+    .city-modal-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(119,47,58,.08);border:1px solid rgba(119,47,58,.18);border-radius:50px;padding:.35rem 1rem;font-family:'Manrope',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#772F3A;text-transform:uppercase;margin-bottom:1.5rem}
+    .city-modal-badge-dot{width:6px;height:6px;border-radius:50%;background:#772F3A;animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+    .city-modal h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.1rem);font-weight:600;color:#1C1A1E;margin-bottom:.6rem;line-height:1.25}
+    .city-modal h2 em{font-style:italic;color:#772F3A}
+    .city-modal p{font-family:'Manrope',sans-serif;font-size:.9rem;color:#7A7079;margin-bottom:2.25rem;line-height:1.6}
+    .city-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .city-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:1.5rem 1rem;border-radius:14px;border:2px solid rgba(200,164,107,.3);background:#FFFDF9;cursor:pointer;transition:all .28s cubic-bezier(.16,1,.3,1);font-family:'Manrope',sans-serif;position:relative;overflow:hidden}
+    .city-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#772F3A,#5C2430);opacity:0;transition:opacity .28s}
+    .city-btn:hover::before,.city-btn:focus-visible::before{opacity:1}
+    .city-btn:hover,.city-btn:focus-visible{border-color:#772F3A;transform:translateY(-3px);box-shadow:0 12px 32px rgba(119,47,58,.25)}
+    .city-btn-icon{font-size:2rem;position:relative;z-index:1;transition:transform .28s}
+    .city-btn:hover .city-btn-icon{transform:scale(1.15)}
+    .city-btn-name{font-size:1.1rem;font-weight:700;letter-spacing:.03em;color:#1C1A1E;position:relative;z-index:1;transition:color .28s}
+    .city-btn:hover .city-btn-name{color:#FFFDF9}
+    .city-btn-sub{font-size:.72rem;font-weight:500;color:#7A7079;position:relative;z-index:1;transition:color .28s}
+    .city-btn:hover .city-btn-sub{color:rgba(255,253,249,.75)}
+    #packages-content{display:none}
+    #packages-content.visible{display:block}
+    .city-banner{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#772F3A 0%,#5C2430 100%);color:#FFFDF9;padding:.75rem 1.5rem;border-radius:10px;margin-bottom:2.5rem;font-family:'Manrope',sans-serif}
+    .city-banner-left{display:flex;align-items:center;gap:.65rem;font-size:.875rem;font-weight:500}
+    .city-banner-city{font-weight:700;font-size:1rem}
+    .city-banner-change{font-size:.78rem;font-weight:600;color:rgba(255,253,249,.75);border:1px solid rgba(255,253,249,.3);border-radius:6px;padding:.3rem .75rem;cursor:pointer;background:transparent;font-family:'Manrope',sans-serif;transition:all .2s}
+    .city-banner-change:hover{background:rgba(255,253,249,.15);color:#FFFDF9}
+    .packages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem}
+    .pkg-card{background:#FFFDF9;border:1px solid rgba(200,164,107,.25);border-radius:18px;overflow:visible;box-shadow:0 2px 16px rgba(0,0,0,.06);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s;display:flex;flex-direction:column}
+    .pkg-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(119,47,58,.14)}
+    .pkg-card--featured{border-color:rgba(119,47,58,.4);box-shadow:0 4px 24px rgba(119,47,58,.1)}
+    .pkg-img-wrap{position:relative;height:200px;overflow:hidden;border-radius:18px 18px 0 0}
+    .pkg-img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+    .pkg-card:hover .pkg-img{transform:scale(1.04)}
+    .pkg-tag{position:absolute;top:1rem;left:1rem;background:rgba(28,26,30,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFFDF9;font-family:'Manrope',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .75rem;border-radius:50px}
+    .pkg-popular{position:absolute;top:1rem;right:1rem;background:linear-gradient(135deg,#C8A46B,#DEC28E);color:#1C1A1E;font-family:'Manrope',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:50px}
+    .pkg-body{padding:1.5rem;display:flex;flex-direction:column;flex:1;gap:1rem}
+    .pkg-header-row{display:flex;align-items:center;justify-content:space-between}
+    .pkg-number{font-family:'Manrope',sans-serif;font-size:.72rem;font-weight:700;color:#772F3A;letter-spacing:.1em;text-transform:uppercase}
+    .pkg-price{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#1C1A1E}
+    .pkg-subtitle{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#4A4349;font-style:italic;margin-top:-.5rem}
+    .pkg-inclusions{list-style:none;display:flex;flex-direction:column;gap:.5rem;flex:1}
+    .pkg-inclusions li{display:flex;align-items:flex-start;gap:.55rem;font-family:'Manrope',sans-serif;font-size:.875rem;color:#4A4349;line-height:1.5}
+    .pkg-inclusions li::before{content:'';display:block;flex-shrink:0;width:6px;height:6px;border-radius:50%;background:#C8A46B;margin-top:.45rem}
+    .pkg-actions{display:flex;flex-direction:column;gap:.6rem}
+    .btn-book-now{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;background:linear-gradient(135deg,#25D366 0%,#1ebe5d 100%);color:#fff;border-radius:10px;font-family:'Manrope',sans-serif;font-size:.875rem;font-weight:700;text-decoration:none;transition:transform .22s,box-shadow .22s;box-shadow:0 4px 14px rgba(37,211,102,.3)}
+    .btn-book-now:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,211,102,.4)}
+    .btn-call{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;background:transparent;border:1.5px solid rgba(119,47,58,.35);color:#772F3A;border-radius:10px;font-family:'Manrope',sans-serif;font-size:.875rem;font-weight:600;text-decoration:none;transition:all .22s}
+    .btn-call:hover{background:#772F3A;border-color:#772F3A;color:#FFFDF9}
+    .policy-toggle-wrap{border-top:1px solid rgba(200,164,107,.2);padding-top:.75rem}
+    .policy-toggle-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;cursor:pointer;padding:.5rem 1.5rem;font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:600;color:#7A7079;letter-spacing:.03em;transition:color .2s;text-align:left}
+    .policy-toggle-btn:hover{color:#772F3A}
+    .policy-chevron{width:16px;height:16px;flex-shrink:0;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+    .policy-toggle-btn[aria-expanded="true"] .policy-chevron{transform:rotate(180deg)}
+    .policy-panel{overflow:hidden;max-height:0;transition:max-height .4s cubic-bezier(.16,1,.3,1)}
+    .policy-panel.open{max-height:900px}
+    .policy-content{padding:1rem 1.5rem 1.25rem;background:rgba(248,243,236,.6);border-radius:0 0 18px 18px}
+    .policy-content h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:#772F3A;margin-bottom:.75rem}
+    .policy-item{margin-bottom:.9rem}
+    .policy-item strong{display:block;font-family:'Manrope',sans-serif;font-size:.8rem;font-weight:700;color:#1C1A1E;margin-bottom:.25rem}
+    .policy-item p{font-family:'Manrope',sans-serif;font-size:.8rem;color:#4A4349;line-height:1.6}
+    .policy-contact-note{font-family:'Manrope',sans-serif;font-size:.78rem;color:#7A7079;font-style:italic;margin-top:.25rem}
+    .add-items-section{margin-top:4rem;background:#FFFDF9;border:1px solid rgba(200,164,107,.3);border-radius:18px;padding:2.5rem;box-shadow:0 2px 16px rgba(0,0,0,.05)}
+    .add-items-section h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:600;color:#1C1A1E;margin-bottom:.4rem}
+    .add-sub{font-family:'Manrope',sans-serif;font-size:.875rem;color:#7A7079;margin-bottom:2rem}
+    .add-items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}
+    .add-item-card{background:linear-gradient(135deg,rgba(248,243,236,.8),rgba(255,253,249,.6));border:1px solid rgba(200,164,107,.22);border-radius:12px;padding:1.25rem}
+    .add-item-name{font-family:'Playfair Display',serif;font-size:.975rem;font-weight:600;color:#1C1A1E;margin-bottom:.5rem}
+    .add-item-rows{display:flex;flex-direction:column;gap:.35rem}
+    .add-item-row{display:flex;justify-content:space-between;align-items:center;font-family:'Manrope',sans-serif;font-size:.82rem;color:#4A4349}
+    .add-item-price{font-weight:700;color:#772F3A}
+    @media(max-width:600px){.city-options{grid-template-columns:1fr 1fr;gap:.75rem}.city-modal{padding:2.25rem 1.5rem 2rem}.packages-grid{grid-template-columns:1fr}.add-items-grid{grid-template-columns:1fr}.city-banner{flex-direction:column;gap:.65rem;align-items:flex-start}}
+  </style>
+</head>
+<body>
+
+  <!-- City Selector Overlay -->
+  <div class="city-overlay" id="city-overlay" role="dialog" aria-modal="true" aria-labelledby="city-modal-title">
+    <div class="city-modal">
+      <div class="city-modal-badge">
+        <span class="city-modal-badge-dot"></span>
+        Select Your City
+      </div>
+      <h2 id="city-modal-title">Where are you <em>celebrating?</em></h2>
+      <p>Choose your city to see packages and pricing available in your area.</p>
+      <div class="city-options">
+        <button class="city-btn" id="city-mumbai" onclick="selectCity('Mumbai')" aria-label="Select Mumbai">
+          <span class="city-btn-icon">&#127750;</span>
+          <span class="city-btn-name">Mumbai</span>
+          <span class="city-btn-sub">Maharashtra</span>
+        </button>
+        <button class="city-btn" id="city-pune" onclick="selectCity('Pune')" aria-label="Select Pune">
+          <span class="city-btn-icon">&#127751;</span>
+          <span class="city-btn-name">Pune</span>
+          <span class="city-btn-sub">Maharashtra</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Header -->
+  <header id="navbar" class="navbar scrolled" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="wordmark" aria-label="Decordoor Home">
+        <span class="wordmark-deco">decor</span><span class="wordmark-door">door</span>
+      </a>
+      <nav class="nav-links" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="gallery.html" class="nav-link">Our Work</a>
+        <a href="index.html#occasions" class="nav-link">Occasions</a>
+        <a href="packages.html" class="nav-link active" aria-current="page">Packages</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+      <a href="index.html#plan-your-celebration" class="btn-nav-cta">Plan Your Celebration</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+      <button class="mobile-close" id="mobile-close" aria-label="Close menu">&#x2715;</button>
+      <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation links">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="gallery.html" class="mobile-nav-link">Our Work</a>
+        <a href="index.html#occasions" class="mobile-nav-link">Occasions</a>
+        <a href="packages.html" class="mobile-nav-link active" aria-current="page">Packages</a>
+        <a href="reviews.html" class="mobile-nav-link">Reviews</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+      </nav>
+      <a href="index.html#plan-your-celebration" class="btn-primary mobile-cta">Plan Your Celebration</a>
+    </div>
+    <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="packages-page-title">
+      <div class="page-hero-inner">
+        <div class="page-badge">
+          <span class="page-badge-dot"></span>
+          <span class="page-badge-text">TRANSPARENT CELEBRATION PACKAGES</span>
+        </div>
+        <h1 class="page-title" id="packages-page-title">Something Beautiful <em>for Every Budget.</em></h1>
+        <p class="page-lead">Choose a style that feels right for your celebration, then make it your own with thoughtful personal touches. Handcrafted quality guaranteed across every tier.</p>
+      </div>
+    </section>
+
+    <section class="section-container" aria-label="Verified Packages" id="packages-content">
+
+      <div class="city-banner" id="city-banner" role="status" aria-live="polite">
+        <div class="city-banner-left">
+          <span>&#128205;</span>
+          Showing packages for&nbsp;<span class="city-banner-city" id="city-banner-name">-</span>
+        </div>
+        <button class="city-banner-change" onclick="changeCity()" aria-label="Change selected city">Change city</button>
+      </div>
+
+      <div class="packages-grid">
+
+        <!-- Package 1 -->
+        <article class="pkg-card" id="pkg-1">
+          <div class="pkg-img-wrap">
+            <img src="images/welcome-home.jpg" alt="100 metallic balloons and ribbons decoration" loading="lazy" class="pkg-img" />
+            <div class="pkg-tag">Essential</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-header-row">
+              <span class="pkg-number">Package 1</span>
+              <span class="pkg-price">&#8377;1,099</span>
+            </div>
+            <ul class="pkg-inclusions" aria-label="Package 1 inclusions">
+              <li>100 Metallic Balloons</li>
+              <li>Ribbons</li>
+            </ul>
+            <div class="pkg-actions">
+              <a href="#" class="btn-book-now pkg-wa-link" data-pkg="1" id="pkg-1-wa" target="_blank" rel="noopener noreferrer" aria-label="Book Package 1 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book Now
+              </a>
+              <a href="tel:+919729170785" class="btn-call" id="pkg-1-call" aria-label="Call us about Package 1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call Us: +91 97291 70785
+              </a>
+            </div>
+          </div>
+          <div class="policy-toggle-wrap">
+            <button class="policy-toggle-btn" aria-expanded="false" aria-controls="policy-1" onclick="togglePolicy(this,'policy-1')">
+              Booking Cancellation Policy
+              <svg class="policy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="policy-panel" id="policy-1">
+              <div class="policy-content">
+                <h4>Booking Cancellation Policy</h4>
+                <div class="policy-item"><strong>More than 48 Hours Before Booking Date</strong><p>If you cancel your booking at least 2 days before your scheduled date, you will receive a full refund of your advance payment. The refund will be processed within 48-72 business hours.</p></div>
+                <div class="policy-item"><strong>Less than 24 Hours Before Booking Date</strong><p>If you cancel your booking within 24 hours of your scheduled date, you will receive a 50% refund of your advance payment.</p></div>
+                <div class="policy-item"><strong>Same-Day Cancellation</strong><p>If you cancel on the same day as your booking or decoration date, your advance payment will be non-refundable. This amount will be charged as a cancellation fee.</p></div>
+                <div class="policy-item"><strong>Cancellations Due to Weather Conditions</strong><p>In the event that we have to cancel your booking due to severe weather conditions, you will receive a full refund of your advance payment. Your refund will be processed within 48 hours.</p></div>
+                <p class="policy-contact-note">If you have any questions, please feel free to contact us.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Package 2 -->
+        <article class="pkg-card" id="pkg-2">
+          <div class="pkg-img-wrap">
+            <img src="images/birthday.jpg" alt="100 metallic balloons, ribbons and Happy Birthday foil" loading="lazy" class="pkg-img" />
+            <div class="pkg-tag">Classic</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-header-row">
+              <span class="pkg-number">Package 2</span>
+              <span class="pkg-price">&#8377;1,299</span>
+            </div>
+            <ul class="pkg-inclusions" aria-label="Package 2 inclusions">
+              <li>100 Metallic Balloons</li>
+              <li>Ribbons</li>
+              <li>Happy Birthday Foil Balloon</li>
+            </ul>
+            <div class="pkg-actions">
+              <a href="#" class="btn-book-now pkg-wa-link" data-pkg="2" id="pkg-2-wa" target="_blank" rel="noopener noreferrer" aria-label="Book Package 2 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book Now
+              </a>
+              <a href="tel:+919729170785" class="btn-call" id="pkg-2-call" aria-label="Call us about Package 2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call Us: +91 97291 70785
+              </a>
+            </div>
+          </div>
+          <div class="policy-toggle-wrap">
+            <button class="policy-toggle-btn" aria-expanded="false" aria-controls="policy-2" onclick="togglePolicy(this,'policy-2')">
+              Booking Cancellation Policy
+              <svg class="policy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="policy-panel" id="policy-2">
+              <div class="policy-content">
+                <h4>Booking Cancellation Policy</h4>
+                <div class="policy-item"><strong>More than 48 Hours Before Booking Date</strong><p>If you cancel your booking at least 2 days before your scheduled date, you will receive a full refund of your advance payment. The refund will be processed within 48-72 business hours.</p></div>
+                <div class="policy-item"><strong>Less than 24 Hours Before Booking Date</strong><p>If you cancel your booking within 24 hours of your scheduled date, you will receive a 50% refund of your advance payment.</p></div>
+                <div class="policy-item"><strong>Same-Day Cancellation</strong><p>If you cancel on the same day as your booking or decoration date, your advance payment will be non-refundable. This amount will be charged as a cancellation fee.</p></div>
+                <div class="policy-item"><strong>Cancellations Due to Weather Conditions</strong><p>In the event that we have to cancel your booking due to severe weather conditions, you will receive a full refund of your advance payment. Your refund will be processed within 48 hours.</p></div>
+                <p class="policy-contact-note">If you have any questions, please feel free to contact us.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Package 3 -->
+        <article class="pkg-card" id="pkg-3">
+          <div class="pkg-img-wrap">
+            <img src="images/welcome-home.jpg" alt="200 metallic balloons and ribbons decoration" loading="lazy" class="pkg-img" />
+            <div class="pkg-tag">Enhanced</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-header-row">
+              <span class="pkg-number">Package 3</span>
+              <span class="pkg-price">&#8377;1,299</span>
+            </div>
+            <ul class="pkg-inclusions" aria-label="Package 3 inclusions">
+              <li>200 Metallic Balloons</li>
+              <li>Ribbons</li>
+            </ul>
+            <div class="pkg-actions">
+              <a href="#" class="btn-book-now pkg-wa-link" data-pkg="3" id="pkg-3-wa" target="_blank" rel="noopener noreferrer" aria-label="Book Package 3 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book Now
+              </a>
+              <a href="tel:+919729170785" class="btn-call" id="pkg-3-call" aria-label="Call us about Package 3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call Us: +91 97291 70785
+              </a>
+            </div>
+          </div>
+          <div class="policy-toggle-wrap">
+            <button class="policy-toggle-btn" aria-expanded="false" aria-controls="policy-3" onclick="togglePolicy(this,'policy-3')">
+              Booking Cancellation Policy
+              <svg class="policy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="policy-panel" id="policy-3">
+              <div class="policy-content">
+                <h4>Booking Cancellation Policy</h4>
+                <div class="policy-item"><strong>More than 48 Hours Before Booking Date</strong><p>If you cancel your booking at least 2 days before your scheduled date, you will receive a full refund of your advance payment. The refund will be processed within 48-72 business hours.</p></div>
+                <div class="policy-item"><strong>Less than 24 Hours Before Booking Date</strong><p>If you cancel your booking within 24 hours of your scheduled date, you will receive a 50% refund of your advance payment.</p></div>
+                <div class="policy-item"><strong>Same-Day Cancellation</strong><p>If you cancel on the same day as your booking or decoration date, your advance payment will be non-refundable. This amount will be charged as a cancellation fee.</p></div>
+                <div class="policy-item"><strong>Cancellations Due to Weather Conditions</strong><p>In the event that we have to cancel your booking due to severe weather conditions, you will receive a full refund of your advance payment. Your refund will be processed within 48 hours.</p></div>
+                <p class="policy-contact-note">If you have any questions, please feel free to contact us.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Package 4 -->
+        <article class="pkg-card" id="pkg-4">
+          <div class="pkg-img-wrap">
+            <img src="images/birthday.jpg" alt="200 metallic balloons, ribbons and Happy Birthday foil" loading="lazy" class="pkg-img" />
+            <div class="pkg-tag">Deluxe</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-header-row">
+              <span class="pkg-number">Package 4</span>
+              <span class="pkg-price">&#8377;1,499</span>
+            </div>
+            <ul class="pkg-inclusions" aria-label="Package 4 inclusions">
+              <li>200 Metallic Balloons</li>
+              <li>Ribbons</li>
+              <li>Happy Birthday Foil Balloon</li>
+            </ul>
+            <div class="pkg-actions">
+              <a href="#" class="btn-book-now pkg-wa-link" data-pkg="4" id="pkg-4-wa" target="_blank" rel="noopener noreferrer" aria-label="Book Package 4 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book Now
+              </a>
+              <a href="tel:+919729170785" class="btn-call" id="pkg-4-call" aria-label="Call us about Package 4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call Us: +91 97291 70785
+              </a>
+            </div>
+          </div>
+          <div class="policy-toggle-wrap">
+            <button class="policy-toggle-btn" aria-expanded="false" aria-controls="policy-4" onclick="togglePolicy(this,'policy-4')">
+              Booking Cancellation Policy
+              <svg class="policy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="policy-panel" id="policy-4">
+              <div class="policy-content">
+                <h4>Booking Cancellation Policy</h4>
+                <div class="policy-item"><strong>More than 48 Hours Before Booking Date</strong><p>If you cancel your booking at least 2 days before your scheduled date, you will receive a full refund of your advance payment. The refund will be processed within 48-72 business hours.</p></div>
+                <div class="policy-item"><strong>Less than 24 Hours Before Booking Date</strong><p>If you cancel your booking within 24 hours of your scheduled date, you will receive a 50% refund of your advance payment.</p></div>
+                <div class="policy-item"><strong>Same-Day Cancellation</strong><p>If you cancel on the same day as your booking or decoration date, your advance payment will be non-refundable. This amount will be charged as a cancellation fee.</p></div>
+                <div class="policy-item"><strong>Cancellations Due to Weather Conditions</strong><p>In the event that we have to cancel your booking due to severe weather conditions, you will receive a full refund of your advance payment. Your refund will be processed within 48 hours.</p></div>
+                <p class="policy-contact-note">If you have any questions, please feel free to contact us.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Package 5 -->
+        <article class="pkg-card pkg-card--featured" id="pkg-5">
+          <div class="pkg-img-wrap">
+            <img src="images/birthday.jpg" alt="300 metallic balloons with sparkle curtains, star foil and age number" loading="lazy" class="pkg-img" />
+            <div class="pkg-tag">Popular</div>
+            <div class="pkg-popular">Most Popular</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-header-row">
+              <span class="pkg-number">Package 5</span>
+              <span class="pkg-price">&#8377;2,499</span>
+            </div>
+            <ul class="pkg-inclusions" aria-label="Package 5 inclusions">
+              <li>300 Metallic Balloons</li>
+              <li>Ribbons</li>
+              <li>Happy Birthday Foil Balloon</li>
+              <li>2 Sparkle Curtains</li>
+              <li>2 Star Foil Balloons</li>
+              <li>Age Number Balloons</li>
+            </ul>
+            <div class="pkg-actions">
+              <a href="#" class="btn-book-now pkg-wa-link" data-pkg="5" id="pkg-5-wa" target="_blank" rel="noopener noreferrer" aria-label="Book Package 5 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book Now
+              </a>
+              <a href="tel:+919729170785" class="btn-call" id="pkg-5-call" aria-label="Call us about Package 5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call Us: +91 97291 70785
+              </a>
+            </div>
+          </div>
+          <div class="policy-toggle-wrap">
+            <button class="policy-toggle-btn" aria-expanded="false" aria-controls="policy-5" onclick="togglePolicy(this,'policy-5')">
+              Booking Cancellation Policy
+              <svg class="policy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="policy-panel" id="policy-5">
+              <div class="policy-content">
+                <h4>Booking Cancellation Policy</h4>
+                <div class="policy-item"><strong>More than 48 Hours Before Booking Date</strong><p>If you cancel your booking at least 2 days before your scheduled date, you will receive a full refund of your advance payment. The refund will be processed within 48-72 business hours.</p></div>
+                <div class="policy-item"><strong>Less than 24 Hours Before Booking Date</strong><p>If you cancel your booking within 24 hours of your scheduled date, you will receive a 50% refund of your advance payment.</p></div>
+                <div class="policy-item"><strong>Same-Day Cancellation</strong><p>If you cancel on the same day as your booking or decoration date, your advance payment will be non-refundable. This amount will be charged as a cancellation fee.</p></div>
+                <div class="policy-item"><strong>Cancellations Due to Weather Conditions</strong><p>In the event that we have to cancel your booking due to severe weather conditions, you will receive a full refund of your advance payment. Your refund will be processed within 48 hours.</p></div>
+                <p class="policy-contact-note">If you have any questions, please feel free to contact us.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Package 6 -->
+        <article class="pkg-card" id="pkg-6">
+          <div class="pkg-img-wrap">
+            <img src="images/gallery-arch.jpg" alt="Welcome baby and baby shower decoration package" loading="lazy" class="pkg-img" />
+            <div class="pkg-tag">Baby Special</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-header-row">
+              <span class="pkg-number">Package 6</span>
+              <span class="pkg-price">&#8377;2,699</span>
+            </div>
+            <p class="pkg-subtitle">Welcome Baby / Baby Shower</p>
+            <ul class="pkg-inclusions" aria-label="Package 6 inclusions">
+              <li>200 Metallic Balloons</li>
+              <li>Ribbons</li>
+              <li>Welcome Baby / Baby Shower Foil Balloon</li>
+              <li>5 Piece Baby Set</li>
+              <li>Half Kg Rose Petals</li>
+            </ul>
+            <div class="pkg-actions">
+              <a href="#" class="btn-book-now pkg-wa-link" data-pkg="6" id="pkg-6-wa" target="_blank" rel="noopener noreferrer" aria-label="Book Package 6 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book Now
+              </a>
+              <a href="tel:+919729170785" class="btn-call" id="pkg-6-call" aria-label="Call us about Package 6">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call Us: +91 97291 70785
+              </a>
+            </div>
+          </div>
+          <div class="policy-toggle-wrap">
+            <button class="policy-toggle-btn" aria-expanded="false" aria-controls="policy-6" onclick="togglePolicy(this,'policy-6')">
+              Booking Cancellation Policy
+              <svg class="policy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="policy-panel" id="policy-6">
+              <div class="policy-content">
+                <h4>Booking Cancellation Policy</h4>
+                <div class="policy-item"><strong>More than 48 Hours Before Booking Date</strong><p>If you cancel your booking at least 2 days before your scheduled date, you will receive a full refund of your advance payment. The refund will be processed within 48-72 business hours.</p></div>
+                <div class="policy-item"><strong>Less than 24 Hours Before Booking Date</strong><p>If you cancel your booking within 24 hours of your scheduled date, you will receive a 50% refund of your advance payment.</p></div>
+                <div class="policy-item"><strong>Same-Day Cancellation</strong><p>If you cancel on the same day as your booking or decoration date, your advance payment will be non-refundable. This amount will be charged as a cancellation fee.</p></div>
+                <div class="policy-item"><strong>Cancellations Due to Weather Conditions</strong><p>In the event that we have to cancel your booking due to severe weather conditions, you will receive a full refund of your advance payment. Your refund will be processed within 48 hours.</p></div>
+                <p class="policy-contact-note">If you have any questions, please feel free to contact us.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- Package 7 -->
+        <article class="pkg-card" id="pkg-7">
+          <div class="pkg-img-wrap">
+            <img src="images/gallery-arch.jpg" alt="Ring setup with 300 chrome balloons and Happy Birthday neon light" loading="lazy" class="pkg-img" />
+            <div class="pkg-tag">Signature</div>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-header-row">
+              <span class="pkg-number">Package 7</span>
+              <span class="pkg-price">&#8377;4,499</span>
+            </div>
+            <p class="pkg-subtitle">Ring Setup</p>
+            <ul class="pkg-inclusions" aria-label="Package 7 inclusions">
+              <li>300 Chrome Balloons</li>
+              <li>Happy Birthday Neon Light</li>
+            </ul>
+            <div class="pkg-actions">
+              <a href="#" class="btn-book-now pkg-wa-link" data-pkg="7" id="pkg-7-wa" target="_blank" rel="noopener noreferrer" aria-label="Book Package 7 on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Book Now
+              </a>
+              <a href="tel:+919729170785" class="btn-call" id="pkg-7-call" aria-label="Call us about Package 7">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                Call Us: +91 97291 70785
+              </a>
+            </div>
+          </div>
+          <div class="policy-toggle-wrap">
+            <button class="policy-toggle-btn" aria-expanded="false" aria-controls="policy-7" onclick="togglePolicy(this,'policy-7')">
+              Booking Cancellation Policy
+              <svg class="policy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="policy-panel" id="policy-7">
+              <div class="policy-content">
+                <h4>Booking Cancellation Policy</h4>
+                <div class="policy-item"><strong>More than 48 Hours Before Booking Date</strong><p>If you cancel your booking at least 2 days before your scheduled date, you will receive a full refund of your advance payment. The refund will be processed within 48-72 business hours.</p></div>
+                <div class="policy-item"><strong>Less than 24 Hours Before Booking Date</strong><p>If you cancel your booking within 24 hours of your scheduled date, you will receive a 50% refund of your advance payment.</p></div>
+                <div class="policy-item"><strong>Same-Day Cancellation</strong><p>If you cancel on the same day as your booking or decoration date, your advance payment will be non-refundable. This amount will be charged as a cancellation fee.</p></div>
+                <div class="policy-item"><strong>Cancellations Due to Weather Conditions</strong><p>In the event that we have to cancel your booking due to severe weather conditions, you will receive a full refund of your advance payment. Your refund will be processed within 48 hours.</p></div>
+                <p class="policy-contact-note">If you have any questions, please feel free to contact us.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Additional Items -->
+      <div class="add-items-section" id="additional-items">
+        <h2>Additional Items</h2>
+        <p class="add-sub">Enhance any package with these add-on extras.</p>
+        <div class="add-items-grid">
+          <div class="add-item-card">
+            <div class="add-item-name">Foil Balloons</div>
+            <div class="add-item-rows">
+              <div class="add-item-row"><span>Happy Birthday Foil</span><span class="add-item-price">&#8377;350</span></div>
+              <div class="add-item-row"><span>Happy Anniversary Foil</span><span class="add-item-price">&#8377;350</span></div>
+            </div>
+          </div>
+          <div class="add-item-card">
+            <div class="add-item-name">Fairy Lights</div>
+            <div class="add-item-rows">
+              <div class="add-item-row"><span>Per piece</span><span class="add-item-price">&#8377;200</span></div>
+            </div>
+          </div>
+          <div class="add-item-card">
+            <div class="add-item-name">Custom Alphabets</div>
+            <div class="add-item-rows">
+              <div class="add-item-row"><span>Per alphabet</span><span class="add-item-price">&#8377;70</span></div>
+            </div>
+          </div>
+          <div class="add-item-card">
+            <div class="add-item-name">Custom Digits</div>
+            <div class="add-item-rows">
+              <div class="add-item-row"><span>Per digit</span><span class="add-item-price">&#8377;70</span></div>
+            </div>
+          </div>
+          <div class="add-item-card">
+            <div class="add-item-name">Rose Petals</div>
+            <div class="add-item-rows">
+              <div class="add-item-row"><span>Half kg</span><span class="add-item-price">&#8377;600</span></div>
+              <div class="add-item-row"><span>Full kg</span><span class="add-item-price">&#8377;900</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="inner-page-cta">
+        <div class="inner-page-cta-inner">
+          <p class="section-eyebrow light">EXPERIENCE CELEBRATION STYLING</p>
+          <h2 class="inner-page-cta-heading">Ready to Reserve <em>Your Setup?</em></h2>
+          <p class="inner-page-cta-text">Book your preferred package early to guarantee availability on your celebration date.</p>
+          <div class="inner-page-cta-actions">
+            <a href="index.html#plan-your-celebration" class="btn-light">Plan Your Celebration</a>
+            <a href="tel:+919729170785" class="btn-secondary-light">Call +91 97291 70785</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="wordmark footer-wordmark" aria-label="Decordoor Home">
+          <span class="wordmark-deco">decor</span><span class="wordmark-door">door</span>
+        </a>
+        <p class="footer-tagline-text">Thoughtfully styled celebrations.<br/>From the moment you say yes to a date.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-nav-title">Explore</p>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="gallery.html" class="footer-link">Our Work</a>
+        <a href="index.html#occasions" class="footer-link">Occasions</a>
+        <a href="packages.html" class="footer-link">Packages</a>
+        <a href="reviews.html" class="footer-link">Reviews</a>
+        <a href="about.html" class="footer-link">About Us</a>
+      </nav>
+      <div class="footer-occasions">
+        <p class="footer-nav-title">Occasions</p>
+        <a href="index.html#occasions" class="footer-link">Birthdays</a>
+        <a href="index.html#occasions" class="footer-link">Anniversaries</a>
+        <a href="index.html#occasions" class="footer-link">Welcome Home</a>
+        <a href="index.html#occasions" class="footer-link">Baby Showers</a>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-nav-title">Get in Touch</p>
+        <a href="tel:+919729170785" class="footer-link footer-phone" aria-label="Call Decordoor">+91 97291 70785</a>
+        <a href="#" id="footer-wa-btn" class="footer-wa-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with Decordoor on WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 Decordoor. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var selectedCity = null;
+      var overlay = document.getElementById('city-overlay');
+      var content = document.getElementById('packages-content');
+      var cityBannerName = document.getElementById('city-banner-name');
+      var footerWaBtn = document.getElementById('footer-wa-btn');
+      var WA_NUMBER = '919729170785';
+
+      function buildWaUrl(pkgNum) {
+        var cityLine = selectedCity ? '%0AI%20want%20to%20enquire%20for%20' + encodeURIComponent(selectedCity) : '';
+        var msg = "Hi%20Decordoor!%20I'm%20interested%20in%20Package%20" + pkgNum + '%20and%20would%20love%20to%20know%20more.' + cityLine;
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + msg;
+      }
+
+      function buildFooterWaUrl() {
+        var cityLine = selectedCity ? '%0AI%20want%20to%20enquire%20for%20' + encodeURIComponent(selectedCity) : '';
+        var msg = "Hi%20Decordoor!%20I'm%20planning%20a%20celebration%20and%20would%20love%20to%20know%20more%20about%20your%20decoration%20packages." + cityLine;
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + msg;
+      }
+
+      function updateWaLinks() {
+        document.querySelectorAll('.pkg-wa-link').forEach(function (link) {
+          var pkgNum = link.getAttribute('data-pkg');
+          link.href = buildWaUrl(pkgNum);
+        });
+        if (footerWaBtn) footerWaBtn.href = buildFooterWaUrl();
+      }
+
+      window.selectCity = function (city) {
+        selectedCity = city;
+        if (cityBannerName) cityBannerName.textContent = city;
+        updateWaLinks();
+        content.classList.add('visible');
+        overlay.classList.add('hidden');
+        setTimeout(function () {
+          content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 350);
+      };
+
+      window.changeCity = function () {
+        overlay.classList.remove('hidden');
+        selectedCity = null;
+        var modal = overlay.querySelector('.city-modal');
+        if (modal) {
+          modal.style.animation = 'none';
+          requestAnimationFrame(function () { requestAnimationFrame(function () { modal.style.animation = ''; }); });
+        }
+      };
+
+      window.togglePolicy = function (btn, panelId) {
+        var panel = document.getElementById(panelId);
+        if (!panel) return;
+        var isOpen = panel.classList.contains('open');
+        panel.classList.toggle('open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      };
+
+      if (footerWaBtn) footerWaBtn.href = buildFooterWaUrl();
+    })();
+  </script>
+</body>
+</html>

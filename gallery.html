@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Work &amp; Celebration Gallery | Decordoor</title>
+  <meta name="description" content="Explore Decordoor's curated gallery of balloon installations, birthday styling, romantic anniversary surprises, and baby shower celebrations." />
+  <meta property="og:title" content="Our Work & Celebration Gallery | Decordoor" />
+  <meta property="og:description" content="Explore Decordoor's curated gallery of balloon installations, birthday styling, romantic anniversary surprises, and baby shower celebrations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/gallery-arch.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header id="navbar" class="navbar scrolled" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="wordmark" aria-label="Decordoor Home">
+        <span class="wordmark-deco">decor</span><span class="wordmark-door">door</span>
+      </a>
+      <nav class="nav-links" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="gallery.html" class="nav-link active" aria-current="page">Our Work</a>
+        <a href="index.html#occasions" class="nav-link">Occasions</a>
+        <a href="packages.html" class="nav-link">Packages</a>
+        <a href="reviews.html" class="nav-link">Reviews</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+      <a href="index.html#plan-your-celebration" class="btn-nav-cta">Plan Your Celebration</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+      <button class="mobile-close" id="mobile-close" aria-label="Close menu">&#x2715;</button>
+      <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation links">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="gallery.html" class="mobile-nav-link active" aria-current="page">Our Work</a>
+        <a href="index.html#occasions" class="mobile-nav-link">Occasions</a>
+        <a href="packages.html" class="mobile-nav-link">Packages</a>
+        <a href="reviews.html" class="mobile-nav-link">Reviews</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+      </nav>
+      <a href="index.html#plan-your-celebration" class="btn-primary mobile-cta">Plan Your Celebration</a>
+    </div>
+    <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Page Hero Banner -->
+    <section class="page-hero" aria-labelledby="gallery-page-title">
+      <div class="page-hero-inner">
+        <div class="page-badge">
+          <span class="page-badge-dot"></span>
+          <span class="page-badge-text">PORTFOLIO OF CELEBRATIONS</span>
+        </div>
+        <h1 class="page-title" id="gallery-page-title">Beautifully Styled. <em>Uniquely Yours.</em></h1>
+        <p class="page-lead">Every space has potential. Every celebration has a story. Discover our curated showcase of signature installations, organic garlands, and personalized setups.</p>
+        
+        <!-- Filter Controls -->
+        <div class="filter-nav" role="tablist" aria-label="Filter gallery celebrations">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Celebrations</button>
+          <button class="filter-btn" data-filter="arches" role="tab" aria-selected="false">Signature Arches</button>
+          <button class="filter-btn" data-filter="birthdays" role="tab" aria-selected="false">Birthdays</button>
+          <button class="filter-btn" data-filter="anniversaries" role="tab" aria-selected="false">Anniversaries</button>
+          <button class="filter-btn" data-filter="welcome-home" role="tab" aria-selected="false">Welcome Home</button>
+          <button class="filter-btn" data-filter="baby-shower" role="tab" aria-selected="false">Baby Showers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid Section -->
+    <section class="section-container" aria-label="Celebration Gallery">
+      <div class="gallery-full-grid" id="gallery-grid">
+
+        <!-- Item 1: Balloon Arch -->
+        <article class="gallery-card" data-category="arches" tabindex="0">
+          <div class="gallery-card-img-wrap">
+            <img src="images/gallery-arch.jpg" alt="Signature organic balloon arch installation framing an event entrance" class="gallery-card-img" loading="lazy" />
+            <span class="gallery-card-badge">Signature Installation</span>
+          </div>
+          <div class="gallery-card-content">
+            <h2 class="gallery-card-title">Grand Entrance Balloon Arch</h2>
+            <p class="gallery-card-desc">Bespoke organic garland crafted with champagne, blush, ivory, and sage green tones tailored for high-impact venue and doorway entrances.</p>
+            <div class="gallery-card-actions">
+              <a href="index.html#plan-your-celebration" class="btn-primary" style="flex: 1; text-align: center;">Plan Setup</a>
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20a%20Signature%20Balloon%20Arch%20setup." target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Enquire about Balloon Arch on WhatsApp">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2: Birthday Celebration -->
+        <article class="gallery-card" data-category="birthdays" tabindex="0">
+          <div class="gallery-card-img-wrap">
+            <img src="images/birthday.jpg" alt="Birthday balloon arrangement with rose gold and gold foil balloons" class="gallery-card-img" loading="lazy" />
+            <span class="gallery-card-badge">Birthdays</span>
+          </div>
+          <div class="gallery-card-content">
+            <h2 class="gallery-card-title">Metallic Rose Gold Birthday Suite</h2>
+            <p class="gallery-card-desc">Personalized birthday celebration with metallic chrome balloons, custom foil lettering, sparkling star foils, and fairy light illumination.</p>
+            <div class="gallery-card-actions">
+              <a href="index.html#plan-your-celebration" class="btn-primary" style="flex: 1; text-align: center;">Plan Setup</a>
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20a%20Birthday%20Celebration%20setup." target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Enquire about Birthday setup on WhatsApp">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3: Anniversary Celebration -->
+        <article class="gallery-card" data-category="anniversaries" tabindex="0">
+          <div class="gallery-card-img-wrap">
+            <img src="images/anniversary.jpg" alt="Romantic anniversary decoration with red and gold balloons and candlelight" class="gallery-card-img" loading="lazy" />
+            <span class="gallery-card-badge">Anniversaries</span>
+          </div>
+          <div class="gallery-card-content">
+            <h2 class="gallery-card-title">Romantic Candlelight &amp; Heart Foils</h2>
+            <p class="gallery-card-desc">Intimate dining room setting sculpted with deep ruby and gold metallic balloons, heart foil accents, and warm table candlelight.</p>
+            <div class="gallery-card-actions">
+              <a href="index.html#plan-your-celebration" class="btn-primary" style="flex: 1; text-align: center;">Plan Setup</a>
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20an%20Anniversary%20Celebration%20setup." target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Enquire about Anniversary setup on WhatsApp">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4: Welcome Home Surprise -->
+        <article class="gallery-card" data-category="welcome-home" tabindex="0">
+          <div class="gallery-card-img-wrap">
+            <img src="images/welcome-home.jpg" alt="Cheerful welcome home balloon arch over doorway with coral and gold balloons" class="gallery-card-img" loading="lazy" />
+            <span class="gallery-card-badge">Welcome Home</span>
+          </div>
+          <div class="gallery-card-content">
+            <h2 class="gallery-card-title">Vibrant Welcome Home Doorway Arch</h2>
+            <p class="gallery-card-desc">Joyful homecoming surprise featuring warm yellow, coral, and gold metallic balloons greeting loved ones right at the doorstep.</p>
+            <div class="gallery-card-actions">
+              <a href="index.html#plan-your-celebration" class="btn-primary" style="flex: 1; text-align: center;">Plan Setup</a>
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20a%20Welcome%20Home%20setup." target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Enquire about Welcome Home setup on WhatsApp">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5: Baby Shower Garland -->
+        <article class="gallery-card" data-category="baby-shower" tabindex="0">
+          <div class="gallery-card-img-wrap">
+            <img src="images/baby-shower.jpg" alt="Dreamy baby shower balloon garland with pastel tones and star foil balloons" class="gallery-card-img" loading="lazy" />
+            <span class="gallery-card-badge">Baby Showers</span>
+          </div>
+          <div class="gallery-card-content">
+            <h2 class="gallery-card-title">Pastel Dream Baby Shower Garland</h2>
+            <p class="gallery-card-desc">Soft mint, blush, and buttery yellow tones paired with delicate star foils to welcome new beginnings with tenderness and elegance.</p>
+            <div class="gallery-card-actions">
+              <a href="index.html#plan-your-celebration" class="btn-primary" style="flex: 1; text-align: center;">Plan Setup</a>
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20a%20Baby%20Shower%20setup." target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Enquire about Baby Shower setup on WhatsApp">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 6: Ambient Balloon Architecture -->
+        <article class="gallery-card" data-category="arches" tabindex="0">
+          <div class="gallery-card-img-wrap">
+            <img src="images/hero.jpg" alt="A beautifully styled celebration space with an elegant balloon arch installation" class="gallery-card-img" loading="lazy" />
+            <span class="gallery-card-badge">Bespoke Lounge</span>
+          </div>
+          <div class="gallery-card-content">
+            <h2 class="gallery-card-title">Ambient Lounge &amp; Backdrop Setup</h2>
+            <p class="gallery-card-desc">Full-scale room transformation blending metallic spheres, organic ring backdrops, and tailored color grading for milestone events.</p>
+            <div class="gallery-card-actions">
+              <a href="index.html#plan-your-celebration" class="btn-primary" style="flex: 1; text-align: center;">Plan Setup</a>
+              <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20interested%20in%20a%20Bespoke%20Lounge%20Celebration." target="_blank" rel="noopener noreferrer" class="btn-outline" aria-label="Enquire about Lounge setup on WhatsApp">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bottom Call to Action Card -->
+      <div class="inner-page-cta">
+        <div class="inner-page-cta-inner">
+          <p class="section-eyebrow light">HAVE A SPECIAL DATE IN MIND?</p>
+          <h2 class="inner-page-cta-heading">Your Vision. <em>Masterfully Created.</em></h2>
+          <p class="inner-page-cta-text">Tell us what you're celebrating and we'll craft a custom decoration palette tailored to your home or chosen venue.</p>
+          <div class="inner-page-cta-actions">
+            <a href="index.html#plan-your-celebration" class="btn-light">Plan Your Celebration</a>
+            <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20planning%20a%20celebration%20and%20would%20love%20to%20discuss%20decorations." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-outline">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="wordmark footer-wordmark" aria-label="Decordoor Home">
+          <span class="wordmark-deco">decor</span><span class="wordmark-door">door</span>
+        </a>
+        <p class="footer-tagline-text">Thoughtfully styled celebrations.<br/>From the moment you say yes to a date.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <p class="footer-nav-title">Explore</p>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="gallery.html" class="footer-link">Our Work</a>
+        <a href="index.html#occasions" class="footer-link">Occasions</a>
+        <a href="packages.html" class="footer-link">Packages</a>
+        <a href="reviews.html" class="footer-link">Reviews</a>
+        <a href="about.html" class="footer-link">About Us</a>
+      </nav>
+      <div class="footer-occasions">
+        <p class="footer-nav-title">Occasions</p>
+        <a href="index.html#occasions" class="footer-link">Birthdays</a>
+        <a href="index.html#occasions" class="footer-link">Anniversaries</a>
+        <a href="index.html#occasions" class="footer-link">Welcome Home</a>
+        <a href="index.html#occasions" class="footer-link">Baby Showers</a>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-nav-title">Get in Touch</p>
+        <a href="tel:+919729170785" class="footer-link footer-phone" aria-label="Call Decordoor">+91 97291 70785</a>
+        <a href="https://wa.me/919729170785?text=Hi%20Decordoor!%20I'm%20planning%20a%20celebration%20and%20would%20love%20to%20know%20more%20about%20your%20decoration%20packages." target="_blank" rel="noopener noreferrer" class="footer-wa-btn" aria-label="Chat with Decordoor on WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 Decordoor. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
