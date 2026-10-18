@@ -255,6 +255,7 @@
     const TOTAL_FRAMES = 270;
     const FRAME_URL_PREFIX = 'images/hero-frames/ezgif-frame-';
     const FRAME_URL_SUFFIX = '.jpg';
+    const isSmallScreen = window.matchMedia('(max-width: 640px)').matches;
 
     // Source image dimensions (active picture without letterbox bars)
     const SRC_W = 1280;
@@ -269,6 +270,7 @@
     let currentFrame = 0;
     let targetFrame = 0;
     let isTicking = false;
+    let lastTickTime = 0;
     let lastRenderedFrame = -1;
 
     // Pad index to 3 digits (e.g. 0 -> "001")
@@ -283,7 +285,7 @@
     let canvasH = 0;
 
     function resizeCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
       const rect = canvas.getBoundingClientRect();
       canvasW = rect.width;
       canvasH = rect.height;
@@ -387,12 +389,13 @@
     }
 
     // Buttery Smooth LERP animation loop
-    function tick() {
+    function tick(timestamp) {
       const diff = targetFrame - currentFrame;
+      const elapsed = lastTickTime ? timestamp - lastTickTime : 16.67;
+      lastTickTime = timestamp;
 
-      if (Math.abs(diff) > 0.005) {
-        // Smooth easing momentum factor
-        currentFrame += diff * 0.10;
+      if (Math.abs(diff) > 0.05) {
+        currentFrame += diff * (1 - Math.exp(-Math.max(elapsed, 1) / 65));
         const frameToDraw = Math.min(Math.max(Math.round(currentFrame), 0), TOTAL_FRAMES - 1);
         renderImage(frameToDraw);
 
@@ -414,6 +417,7 @@
     function requestTick() {
       if (!isTicking) {
         isTicking = true;
+        lastTickTime = 0;
         requestAnimationFrame(tick);
       }
     }
@@ -441,6 +445,7 @@
     function preloadFrames() {
       // Step 1: Immediately load Frame 1 for zero-lag initial impression
       const firstImg = new Image();
+      firstImg.decoding = 'async';
       firstImg.src = getFrameUrl(0);
       firstImg.onload = function () {
         images[0] = firstImg;
@@ -480,16 +485,29 @@
 
       // Concurrency controller: 8 parallel image downloads
       let activeRequests = 0;
-      const MAX_CONCURRENT = 8;
+      const MAX_CONCURRENT = isSmallScreen ? 4 : 8;
 
       function pumpQueue() {
         while (activeRequests < MAX_CONCURRENT && queue.length > 0) {
-          const idx = queue.shift();
+          let queueIndex = 0;
+          if (isSmallScreen) {
+            let nearestDistance = Infinity;
+            const desiredFrame = Math.round(targetFrame);
+            queue.forEach(function (frameIndex, index) {
+              const distance = Math.abs(frameIndex - desiredFrame);
+              if (distance < nearestDistance) {
+                nearestDistance = distance;
+                queueIndex = index;
+              }
+            });
+          }
+          const idx = queue.splice(queueIndex, 1)[0];
           activeRequests++;
 
           const img = new Image();
+          img.decoding = 'async';
           img.src = getFrameUrl(idx);
-          img.onload = img.onerror = function () {
+          img.onload = function () {
             images[idx] = img;
             isLoaded[idx] = true;
             loadedCount++;
@@ -504,10 +522,14 @@
             }
 
             // If the user is currently looking at or near this frame, re-render immediately
-            if (Math.round(currentFrame) === idx) {
+            if (Math.round(currentFrame) === idx || lastRenderedFrame < 0) {
               renderImage(idx);
             }
 
+            pumpQueue();
+          };
+          img.onerror = function () {
+            activeRequests--;
             pumpQueue();
           };
         }
