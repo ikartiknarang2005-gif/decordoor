@@ -73,17 +73,81 @@
     return (nav ? nav.offsetHeight : 76) + 16;
   }
 
+  let activeScrollAnimId = 0;
+
+  function cancelProgrammaticScroll() {
+    if (activeScrollAnimId) {
+      cancelAnimationFrame(activeScrollAnimId);
+      activeScrollAnimId = 0;
+      document.documentElement.style.scrollBehavior = '';
+    }
+  }
+
+  window.addEventListener('wheel', cancelProgrammaticScroll, { passive: true });
+  window.addEventListener('touchstart', cancelProgrammaticScroll, { passive: true });
+
+  function fastSmoothScrollTo(targetY, duration, callback) {
+    cancelProgrammaticScroll();
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    if (Math.abs(distance) < 2) {
+      if (callback) callback();
+      return;
+    }
+
+    const root = document.documentElement;
+    const prevScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+
+    const startTime = performance.now();
+    const dur = duration || Math.min(Math.max(Math.abs(distance) * 0.4, 400), 750);
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / dur, 1);
+      // Custom cubic ease-in-out: starts gently, sweeps through the animation fast, lands softly
+      const ease = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      window.scrollTo(0, startY + distance * ease);
+
+      if (progress < 1) {
+        activeScrollAnimId = requestAnimationFrame(step);
+      } else {
+        activeScrollAnimId = 0;
+        root.style.scrollBehavior = prevScrollBehavior;
+        if (callback) callback();
+      }
+    }
+    activeScrollAnimId = requestAnimationFrame(step);
+  }
+
   function smoothScrollTo(element, updateHash) {
     if (!element) return;
-    if (typeof element.scrollIntoView === 'function') {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const offset = getHeaderOffset();
+    const targetY = Math.max(0, element.getBoundingClientRect().top + window.scrollY - offset);
+
+    const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+    if (isDesktop) {
+      const isOccasions = element.id === 'occasions';
+      // Fast, silky smooth transition directly through the doorway
+      const duration = isOccasions ? 700 : undefined;
+      fastSmoothScrollTo(targetY, duration, function () {
+        if (updateHash && element.id && history.pushState) {
+          history.pushState(null, '', '#' + element.id);
+        }
+      });
     } else {
-      const offset = getHeaderOffset();
-      const top = element.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }
-    if (updateHash && element.id && history.pushState) {
-      history.pushState(null, '', '#' + element.id);
+      if (typeof element.scrollIntoView === 'function') {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+      if (updateHash && element.id && history.pushState) {
+        history.pushState(null, '', '#' + element.id);
+      }
     }
   }
 
@@ -255,8 +319,8 @@
     function updateNarrativeSteps(progress) {
       let newStep = 1;
       if (!isMobile) {
-        if (progress >= 0.66)      newStep = 3;
-        else if (progress >= 0.30) newStep = 2;
+        if (progress >= 0.58)      newStep = 3;
+        else if (progress >= 0.24) newStep = 2;
       }
       if (newStep === activeStep) return;
       activeStep = newStep;
@@ -376,7 +440,9 @@
       lastRAFTime = ts;
       const diff = target - currentFrameF;
       if (Math.abs(diff) > 0.05) {
-        currentFrameF += diff * (1 - Math.exp(-elapsed / 65));
+        // Fast, adaptive smoothing: snappier tracking on large movements (like Occasions click), buttery-smooth on mousewheel
+        const tau = Math.abs(diff) > 12 ? 22 : 34;
+        currentFrameF += diff * (1 - Math.exp(-elapsed / tau));
         const fIdx = Math.min(Math.max(Math.round(currentFrameF), 0), TOTAL_FRAMES - 1);
         drawFrame(fIdx, false);
         updateNarrativeSteps(currentFrameF / (TOTAL_FRAMES - 1));
@@ -406,7 +472,7 @@
     }
 
     // ── Desktop preloader ─────────────────────────────────────
-    const MAX_CONCURRENT = 8;
+    const MAX_CONCURRENT = 12;
     const queue     = [];
     const enqueued  = new Uint8Array(TOTAL_FRAMES);
     const isLoading = new Uint8Array(TOTAL_FRAMES);
@@ -419,9 +485,14 @@
     }
 
     function buildInitialQueue() {
-      for (let i = 0; i < Math.min(40, TOTAL_FRAMES); i++) enqueueFrame(i);
-      for (let i = 40; i < TOTAL_FRAMES; i += 5) enqueueFrame(i);
-      for (let i = 1; i < TOTAL_FRAMES; i++) enqueueFrame(i);
+      // 1. Initial 15 frames for instant first interaction
+      for (let i = 0; i < Math.min(15, TOTAL_FRAMES); i++) enqueueFrame(i);
+      // 2. Keyframes distributed across the entire sequence (every 5th frame)
+      for (let i = 15; i < TOTAL_FRAMES; i += 5) enqueueFrame(i);
+      // 3. Stride of 2 across the sequence
+      for (let i = 1; i < TOTAL_FRAMES; i += 2) enqueueFrame(i);
+      // 4. Fill in all remaining frames
+      for (let i = 0; i < TOTAL_FRAMES; i++) enqueueFrame(i);
     }
 
     function reorderQueue() {

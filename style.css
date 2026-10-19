@@ -544,7 +544,7 @@ button {
 ============================================================ */
 .hero-scroll-track {
   position: relative;
-  height: 260vh; /* Preserve frame density with a shorter 200-frame sequence */
+  height: 195vh; /* Fast, responsive 200-frame desktop animation track */
   background: #060507;
   color: #FFFDF9;
 }
@@ -684,8 +684,8 @@ button {
   min-width: 260px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s;
-  transform: translateY(14px);
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.32s;
+  transform: translateY(12px);
   pointer-events: none;
 }
 
@@ -1672,7 +1672,7 @@ button {
 
   /* Hero Scroll Track Tablet */
   .hero-scroll-track {
-    height: 240vh;
+    height: 195vh;
   }
   .hero-scrim-panel {
     display: none;
