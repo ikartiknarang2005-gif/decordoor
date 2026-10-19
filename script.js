@@ -244,7 +244,7 @@
     const canvas = document.getElementById('hero-canvas');
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
     if (!ctx) return;
 
     const heroTrack = document.getElementById('hero');
@@ -256,7 +256,7 @@
     const FRAME_URL_PREFIX = 'images/hero-frames/ezgif-frame-';
     const FRAME_URL_SUFFIX = '.jpg';
     const isSmallScreen = window.matchMedia('(max-width: 640px)').matches;
-    const MOBILE_PRELOAD_RADIUS = 32;
+    const MOBILE_PRELOAD_RADIUS = 18;
 
     // Source image dimensions (active picture without letterbox bars)
     const SRC_W = 1280;
@@ -290,7 +290,7 @@
     let canvasH = 0;
 
     function resizeCanvas() {
-      const nextDpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1 : 2);
       const rect = canvas.getBoundingClientRect();
       const nextWidth = rect.width;
       const nextHeight = rect.height;
@@ -326,35 +326,25 @@
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = isSmallScreen ? 'medium' : 'high';
 
-      // Source rectangle (active balloon & room visuals)
-      const sx = 0;
-      const sy = CROP_TOP;
-      const sw = SRC_W;
-      const sh = CROP_H;
-
-      // Destination cover calculation
-      const srcRatio = sw / sh;
+      // Crop to the visible area before drawing, avoiding off-canvas work on phones.
+      let sx = 0;
+      let sy = CROP_TOP;
+      let sw = SRC_W;
+      let sh = CROP_H;
       const destRatio = canvasW / canvasH;
-      let dx, dy, dw, dh;
+      const srcRatio = sw / sh;
 
-      if (destRatio > srcRatio) {
-        dw = canvasW;
-        dh = canvasW / srcRatio;
-        dx = 0;
-        dy = (canvasH - dh) / 2;
+      if (destRatio < srcRatio) {
+        sw = sh * destRatio;
+        sx = (SRC_W - sw) / 2;
       } else {
-        dh = canvasH;
-        dw = canvasH * srcRatio;
-        dx = (canvasW - dw) / 2;
-        dy = 0;
+        sh = sw / destRatio;
+        sy += (CROP_H - sh) / 2;
       }
 
-      // Draw dark background & frame
-      ctx.fillStyle = '#060507';
-      ctx.fillRect(0, 0, canvasW, canvasH);
-      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvasW, canvasH);
       ctx.restore();
 
       lastRenderedFrame = frameIdx;
@@ -414,6 +404,15 @@
       const diff = targetFrame - currentFrame;
       const elapsed = lastTickTime ? timestamp - lastTickTime : 16.67;
       lastTickTime = timestamp;
+
+      if (isSmallScreen) {
+        currentFrame = targetFrame;
+        const frameToDraw = Math.min(Math.max(Math.round(currentFrame), 0), TOTAL_FRAMES - 1);
+        renderImage(frameToDraw);
+        updateNarrativeSteps(currentFrame / (TOTAL_FRAMES - 1));
+        isTicking = false;
+        return;
+      }
 
       if (Math.abs(diff) > 0.05) {
         currentFrame += diff * (1 - Math.exp(-Math.max(elapsed, 1) / 65));
@@ -486,7 +485,7 @@
       const queue = [];
       const enqueued = new Set([0]);
       const isLoading = new Array(TOTAL_FRAMES).fill(false);
-      const frameStep = isSmallScreen ? 2 : 1;
+      const frameStep = 1;
       const totalLoadableFrames = Math.ceil(TOTAL_FRAMES / frameStep);
       let lastTrimCenter = -1;
 
