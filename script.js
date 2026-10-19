@@ -275,6 +275,8 @@
     let lastTickTime = 0;
     let lastRenderedFrame = -1;
     let lastRenderedSourceFrame = -1;
+    let mobileCatchupRemainder = 0;
+    let mobileCatchupDirection = 0;
     let pumpFrameQueue = function () {};
     let maintainMobileFrameWindow = function () {};
 
@@ -369,6 +371,13 @@
       return bestIdx !== -1 ? { image: images[bestIdx], index: bestIdx } : null;
     }
 
+    function getFrameWindowCenter() {
+      if (isSmallScreen && Math.abs(targetFrame - currentFrame) > MOBILE_PRELOAD_RADIUS) {
+        return Math.round(currentFrame);
+      }
+      return Math.round(targetFrame);
+    }
+
     // Step management based on scroll progress
     let activeStep = 1;
     function updateNarrativeSteps(progress) {
@@ -406,11 +415,50 @@
       lastTickTime = timestamp;
 
       if (isSmallScreen) {
-        currentFrame = targetFrame;
-        const frameToDraw = Math.min(Math.max(Math.round(currentFrame), 0), TOTAL_FRAMES - 1);
-        renderImage(frameToDraw);
+        const targetIndex = Math.round(targetFrame);
+        const diffToTarget = targetIndex - currentFrame;
+
+        if (diffToTarget !== 0) {
+          const direction = Math.sign(diffToTarget);
+          let framesToAdvance = 1;
+
+          if (Math.abs(diffToTarget) > 1) {
+            if (direction !== mobileCatchupDirection) {
+              mobileCatchupRemainder = 0;
+              mobileCatchupDirection = direction;
+            }
+            mobileCatchupRemainder += 0.2;
+            if (mobileCatchupRemainder >= 1) {
+              framesToAdvance = 2;
+              mobileCatchupRemainder -= 1;
+            }
+          } else {
+            mobileCatchupRemainder = 0;
+            mobileCatchupDirection = 0;
+          }
+
+          let nextFrame = currentFrame + direction * Math.min(framesToAdvance, Math.abs(diffToTarget));
+          maintainMobileFrameWindow();
+          pumpFrameQueue();
+
+          if (!isLoaded[nextFrame] && framesToAdvance > 1) {
+            nextFrame = currentFrame + direction;
+          }
+          if (!isLoaded[nextFrame]) {
+            requestAnimationFrame(tick);
+            return;
+          }
+
+          currentFrame = nextFrame;
+          renderImage(currentFrame, true);
+        }
+
         updateNarrativeSteps(currentFrame / (TOTAL_FRAMES - 1));
-        isTicking = false;
+        if (currentFrame !== targetIndex) {
+          requestAnimationFrame(tick);
+        } else {
+          isTicking = false;
+        }
         return;
       }
 
@@ -517,12 +565,12 @@
       function trimMobileFrameCache() {
         if (!isSmallScreen) return;
 
-        const centerFrame = Math.round(targetFrame);
-        if (lastTrimCenter >= 0 && Math.abs(centerFrame - lastTrimCenter) < MOBILE_PRELOAD_RADIUS / 4) return;
-        lastTrimCenter = centerFrame;
+        const frameWindowCenter = getFrameWindowCenter();
+        if (lastTrimCenter >= 0 && Math.abs(frameWindowCenter - lastTrimCenter) < MOBILE_PRELOAD_RADIUS / 4) return;
+        lastTrimCenter = frameWindowCenter;
 
         for (let i = 1; i < TOTAL_FRAMES; i++) {
-          if (!isLoaded[i] || Math.abs(i - centerFrame) <= MOBILE_PRELOAD_RADIUS) continue;
+          if (!isLoaded[i] || Math.abs(i - frameWindowCenter) <= MOBILE_PRELOAD_RADIUS) continue;
 
           images[i] = null;
           isLoaded[i] = false;
@@ -537,7 +585,7 @@
           let queueIndex = 0;
           if (isSmallScreen) {
             let nearestDistance = Infinity;
-            const desiredFrame = Math.round(targetFrame);
+            const desiredFrame = getFrameWindowCenter();
             queue.forEach(function (frameIndex, index) {
               const distance = Math.abs(frameIndex - desiredFrame);
               if (distance < nearestDistance) {
