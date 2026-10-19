@@ -1,0 +1,15 @@
+{
+  "frameW": 640,
+  "frameH": 360,
+  "framesPerStrip": 20,
+  "totalFrames": 100,
+  "step": 2,
+  "numStrips": 5,
+  "strips": [
+    "images/hero-sprites/strip-0.jpg",
+    "images/hero-sprites/strip-1.jpg",
+    "images/hero-sprites/strip-2.jpg",
+    "images/hero-sprites/strip-3.jpg",
+    "images/hero-sprites/strip-4.jpg"
+  ]
+}

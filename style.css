@@ -593,6 +593,48 @@ button {
   transform: translateZ(0);
 }
 
+/* Mobile Static Hero Image Showcase (Desktop hides, mobile shows) */
+.hero-mobile-static {
+  display: none;      /* hidden on desktop — desktop uses canvas engine */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-mobile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.hero-mobile-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 5, 7, 0.5) 0%,
+    rgba(6, 5, 7, 0.15) 18%,
+    transparent 32%,
+    rgba(6, 5, 7, 0.35) 48%,
+    rgba(6, 5, 7, 0.85) 72%,
+    rgba(6, 5, 7, 0.98) 100%
+  );
+}
+
+@media (max-width: 768px) {
+  /* On mobile: show static hero image, hide canvas & sprite */
+  .hero-canvas { display: none !important; }
+  .hero-sprite { display: none !important; }
+  .hero-mobile-static { display: block; }
+}
+
 /* Atmospheric Overlays */
 /* Atmospheric Overlays */
 .hero-canvas-overlay {
@@ -1698,14 +1740,21 @@ button {
     -webkit-backdrop-filter: none;
   }
 
-  /* Hero Scroll Track Mobile */
+  /* Hero Scroll Track Mobile (Static Hero) */
   .hero-scroll-track {
-    height: 210vh;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
   .hero-sticky-stage {
+    position: relative;
     height: 100vh;
     height: 100svh;
     height: 100dvh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
   }
   .hero-scrim-panel {
     display: none;
@@ -1715,75 +1764,75 @@ button {
   }
   .hero-step-inner {
     padding: 0;
+    width: 100%;
   }
   .hero-stage-content {
-    padding: calc(var(--nav-h) + 1.25rem) 1.25rem 6.5rem;
-    align-items: flex-start;
+    position: relative;
+    padding: calc(var(--nav-h) + 0.5rem) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    height: 100%;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    z-index: 10;
   }
   .hero-step-panel {
-    top: clamp(180px, 28vh, 235px);
-    left: 1.25rem;
-    width: calc(100% - 2.5rem);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
     max-width: 100%;
-    transform: translateY(10px);
+    margin-top: auto;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
   }
   .hero-step-panel.is-active {
-    transform: translateY(0);
+    transform: none;
   }
   .hero-step-panel .hero-headline {
-    font-size: clamp(1.8rem, 7.2vw, 2.2rem);
-    line-height: 1;
-    margin-bottom: 1rem;
+    font-size: clamp(1.6rem, 6.2vw, 1.95rem);
+    line-height: 1.08;
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 4px 24px rgba(0, 0, 0, 0.9);
   }
   #hero-step-1 .hero-headline {
-    margin-top: 2.375rem;
+    margin-top: 0;
   }
   .hero-step-panel .hero-badge {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
   }
   .hero-step-panel .hero-subtext {
-    font-size: 0.9375rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
+    font-size: 0.88rem;
+    margin-bottom: 1.1rem;
+    line-height: 1.48;
+    max-width: 100%;
+    color: rgba(255, 253, 249, 0.95);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
   }
   .hero-step-panel .hero-ctas {
     flex-direction: column;
     width: 100%;
+    gap: 0.65rem;
   }
   .hero-step-panel .hero-ctas .btn-primary,
   .hero-step-panel .hero-ctas .btn-secondary-light {
     width: 100%;
     justify-content: center;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
   }
   .hero-step-panel .hero-detail-card {
     display: none;
   }
-  .hero-hud {
-    bottom: 1rem;
-    padding: 0 1.25rem;
-  }
-  .hero-hud-progress {
-    width: 50vw;
-  }
-  .hero-hud-step-btn .step-name {
-    display: none;
-  }
-  .hero-bottom-bar {
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-  }
-  .hero-scroll-cue {
-    display: inline-flex;
-    min-width: 210px;
-    justify-content: center;
-    padding: 0.75rem 1rem;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
-  }
-  .hero-scroll-label {
-    white-space: nowrap;
-  }
-  .hero-scroll-cue:hover {
-    background: var(--gold-lt);
-    color: var(--charcoal);
+  .hero-bottom-bar,
+  .hero-progress-track,
+  .hero-preload-line {
+    display: none !important;
   }
 
   /* Occasions */
