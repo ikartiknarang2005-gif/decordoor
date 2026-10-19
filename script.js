@@ -256,6 +256,7 @@
     const FRAME_URL_PREFIX = 'images/hero-frames/ezgif-frame-';
     const FRAME_URL_SUFFIX = '.jpg';
     const isSmallScreen = window.matchMedia('(max-width: 640px)').matches;
+    const MOBILE_PRELOAD_RADIUS = 32;
 
     // Source image dimensions (active picture without letterbox bars)
     const SRC_W = 1280;
@@ -265,6 +266,7 @@
 
     const images = new Array(TOTAL_FRAMES);
     const isLoaded = new Array(TOTAL_FRAMES).fill(false);
+    const hasLoaded = new Array(TOTAL_FRAMES).fill(false);
     let loadedCount = 0;
 
     let currentFrame = 0;
@@ -272,6 +274,9 @@
     let isTicking = false;
     let lastTickTime = 0;
     let lastRenderedFrame = -1;
+    let lastRenderedSourceFrame = -1;
+    let pumpFrameQueue = function () {};
+    let maintainMobileFrameWindow = function () {};
 
     // Pad index to 3 digits (e.g. 0 -> "001")
     function getFrameUrl(i) {
@@ -285,23 +290,38 @@
     let canvasH = 0;
 
     function resizeCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
       const rect = canvas.getBoundingClientRect();
-      canvasW = rect.width;
-      canvasH = rect.height;
-      canvas.width = Math.round(canvasW * dpr);
-      canvas.height = Math.round(canvasH * dpr);
+      const nextWidth = rect.width;
+      const nextHeight = rect.height;
+      const pixelWidth = Math.round(nextWidth * nextDpr);
+      const pixelHeight = Math.round(nextHeight * nextDpr);
+
+      if (nextWidth === canvasW && nextHeight === canvasH && nextDpr === dpr &&
+          canvas.width === pixelWidth && canvas.height === pixelHeight) return;
+
+      dpr = nextDpr;
+      canvasW = nextWidth;
+      canvasH = nextHeight;
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
 
       // Re-render current frame after resize
       if (lastRenderedFrame >= 0) {
-        renderImage(lastRenderedFrame);
+        renderImage(lastRenderedFrame, true);
       }
     }
 
     // Draw image to canvas using cover fit (cropping out letterbox bars seamlessly)
-    function renderImage(frameIdx) {
-      const img = getNearestLoadedFrame(frameIdx);
-      if (!img) return;
+    function renderImage(frameIdx, force = false) {
+      const loadedFrame = getNearestLoadedFrame(frameIdx);
+      if (!loadedFrame) return;
+
+      if (!force && loadedFrame.index === lastRenderedSourceFrame) {
+        lastRenderedFrame = frameIdx;
+        return;
+      }
+      const img = loadedFrame.image;
 
       ctx.save();
       ctx.scale(dpr, dpr);
@@ -338,11 +358,12 @@
       ctx.restore();
 
       lastRenderedFrame = frameIdx;
+      lastRenderedSourceFrame = loadedFrame.index;
     }
 
     // Fallback: If requested frame is still caching, find nearest loaded frame
     function getNearestLoadedFrame(targetIdx) {
-      if (isLoaded[targetIdx]) return images[targetIdx];
+      if (isLoaded[targetIdx]) return { image: images[targetIdx], index: targetIdx };
 
       let bestIdx = -1;
       let minDiff = Infinity;
@@ -355,7 +376,7 @@
           }
         }
       }
-      return bestIdx !== -1 ? images[bestIdx] : null;
+      return bestIdx !== -1 ? { image: images[bestIdx], index: bestIdx } : null;
     }
 
     // Step management based on scroll progress
@@ -438,6 +459,8 @@
       const progress = Math.min(Math.max(scrolledPast / maxScroll, 0), 1);
       targetFrame = progress * (TOTAL_FRAMES - 1);
 
+      maintainMobileFrameWindow();
+      pumpFrameQueue();
       requestTick();
     }
 
@@ -450,6 +473,7 @@
       firstImg.onload = function () {
         images[0] = firstImg;
         isLoaded[0] = true;
+        hasLoaded[0] = true;
         loadedCount++;
         resizeCanvas();
         renderImage(0);
@@ -461,8 +485,12 @@
       // Priority C: All remaining frames
       const queue = [];
       const enqueued = new Set([0]);
+      const isLoading = new Array(TOTAL_FRAMES).fill(false);
+      const frameStep = isSmallScreen ? 2 : 1;
+      const totalLoadableFrames = Math.ceil(TOTAL_FRAMES / frameStep);
+      let lastTrimCenter = -1;
 
-      for (let i = 1; i <= 35; i++) {
+      for (let i = frameStep; i <= 35; i += frameStep) {
         if (!enqueued.has(i)) {
           queue.push(i);
           enqueued.add(i);
@@ -470,13 +498,13 @@
       }
 
       for (let i = 40; i < TOTAL_FRAMES; i += 5) {
-        if (!enqueued.has(i)) {
+        if (i % frameStep === 0 && !enqueued.has(i)) {
           queue.push(i);
           enqueued.add(i);
         }
       }
 
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
+      for (let i = frameStep; i < TOTAL_FRAMES; i += frameStep) {
         if (!enqueued.has(i)) {
           queue.push(i);
           enqueued.add(i);
@@ -486,6 +514,24 @@
       // Concurrency controller: 8 parallel image downloads
       let activeRequests = 0;
       const MAX_CONCURRENT = isSmallScreen ? 4 : 8;
+
+      function trimMobileFrameCache() {
+        if (!isSmallScreen) return;
+
+        const centerFrame = Math.round(targetFrame);
+        if (lastTrimCenter >= 0 && Math.abs(centerFrame - lastTrimCenter) < MOBILE_PRELOAD_RADIUS / 4) return;
+        lastTrimCenter = centerFrame;
+
+        for (let i = 1; i < TOTAL_FRAMES; i++) {
+          if (!isLoaded[i] || Math.abs(i - centerFrame) <= MOBILE_PRELOAD_RADIUS) continue;
+
+          images[i] = null;
+          isLoaded[i] = false;
+          if (i % frameStep === 0 && !isLoading[i] && !queue.includes(i)) {
+            queue.push(i);
+          }
+        }
+      }
 
       function pumpQueue() {
         while (activeRequests < MAX_CONCURRENT && queue.length > 0) {
@@ -500,9 +546,11 @@
                 queueIndex = index;
               }
             });
+            if (nearestDistance > MOBILE_PRELOAD_RADIUS) break;
           }
           const idx = queue.splice(queueIndex, 1)[0];
           activeRequests++;
+          isLoading[idx] = true;
 
           const img = new Image();
           img.decoding = 'async';
@@ -510,11 +558,15 @@
           img.onload = function () {
             images[idx] = img;
             isLoaded[idx] = true;
-            loadedCount++;
+            isLoading[idx] = false;
+            if (!hasLoaded[idx]) {
+              hasLoaded[idx] = true;
+              loadedCount++;
+            }
             activeRequests--;
 
             if (preloadLine) {
-              const pct = (loadedCount / TOTAL_FRAMES) * 100;
+              const pct = (loadedCount / totalLoadableFrames) * 100;
               preloadLine.style.width = pct + '%';
               if (loadedCount >= 30) {
                 preloadLine.classList.add('loaded');
@@ -522,26 +574,37 @@
             }
 
             // If the user is currently looking at or near this frame, re-render immediately
-            if (Math.round(currentFrame) === idx || lastRenderedFrame < 0) {
+            if (Math.abs(currentFrame - idx) <= frameStep || lastRenderedFrame < 0) {
               renderImage(idx);
             }
 
+            trimMobileFrameCache();
             pumpQueue();
           };
           img.onerror = function () {
+            isLoading[idx] = false;
             activeRequests--;
             pumpQueue();
           };
         }
       }
 
+      pumpFrameQueue = pumpQueue;
+      maintainMobileFrameWindow = trimMobileFrameCache;
       pumpQueue();
     }
 
 
 
     // Window events
+    const heroStage = document.getElementById('hero-stage');
+    if (heroStage && 'ResizeObserver' in window) {
+      new ResizeObserver(resizeCanvas).observe(heroStage);
+    }
     window.addEventListener('resize', resizeCanvas, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', resizeCanvas, { passive: true });
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // Initial run
