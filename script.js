@@ -373,12 +373,12 @@
     let activeStep = 1;
     function updateNarrativeSteps(progress) {
       let newStep = 1;
-      if (progress >= 0.66) {
-        newStep = 3;
-      } else if (progress >= 0.30) {
-        newStep = 2;
-      } else {
-        newStep = 1;
+      if (!isSmallScreen) {
+        if (progress >= 0.66) {
+          newStep = 3;
+        } else if (progress >= 0.30) {
+          newStep = 2;
+        }
       }
 
       if (newStep !== activeStep) {
