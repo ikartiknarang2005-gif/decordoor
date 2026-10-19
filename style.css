@@ -573,6 +573,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Isolate this stacking context so compositor doesn't repaint the whole page */
+  contain: layout style;
+  isolation: isolate;
 }
 
 /* Canvas Engine */
@@ -585,6 +588,9 @@ button {
   object-fit: cover;
   z-index: 1;
   pointer-events: none;
+  /* Force GPU compositing layer — eliminates software-rasterised repaints on mobile */
+  will-change: contents;
+  transform: translateZ(0);
 }
 
 /* Atmospheric Overlays */

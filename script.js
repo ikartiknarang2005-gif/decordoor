@@ -240,6 +240,7 @@
   });
 
   // ── HERO CANVAS SCROLL SEQUENCE ENGINE (200 Frames) ────────
+  // Mobile-optimised: instant snap, large preload window, ImageBitmap pre-decode
   (function initHeroScrollEngine() {
     const canvas = document.getElementById('hero-canvas');
     if (!canvas) return;
@@ -247,403 +248,328 @@
     const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
     if (!ctx) return;
 
-    const heroTrack = document.getElementById('hero');
-    const progressBar = document.getElementById('hero-progress-bar');
-    const preloadLine = document.getElementById('hero-preload-line');
-    const stepPanels = document.querySelectorAll('.hero-step-panel');
+    const heroTrack    = document.getElementById('hero');
+    const progressBar  = document.getElementById('hero-progress-bar');
+    const preloadLine  = document.getElementById('hero-preload-line');
+    const stepPanels   = document.querySelectorAll('.hero-step-panel');
 
-    const TOTAL_FRAMES = 200;
-    const FRAME_URL_PREFIX = 'images/hero-frames/ezgif-frame-';
-    const FRAME_URL_SUFFIX = '.jpg';
-    const isSmallScreen = window.matchMedia('(max-width: 640px)').matches;
-    const MOBILE_PRELOAD_RADIUS = 18;
+    const TOTAL_FRAMES  = 200;
+    const FRAME_PREFIX  = 'images/hero-frames/ezgif-frame-';
+    const FRAME_SUFFIX  = '.jpg';
 
-    // Source image dimensions (active picture without letterbox bars)
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    // Source image intrinsic size
     const SRC_W = 1280;
     const SRC_H = 720;
-    const CROP_TOP = 0;
-    const CROP_H = 720;
 
-    const images = new Array(TOTAL_FRAMES);
-    const isLoaded = new Array(TOTAL_FRAMES).fill(false);
-    const hasLoaded = new Array(TOTAL_FRAMES).fill(false);
+    // Storage – images[i] can be HTMLImageElement or ImageBitmap
+    const images   = new Array(TOTAL_FRAMES).fill(null);
+    const isLoaded = new Uint8Array(TOTAL_FRAMES);   // 0 = not loaded, 1 = loaded
+    const hasEverLoaded = new Uint8Array(TOTAL_FRAMES);
     let loadedCount = 0;
 
-    let currentFrame = 0;
-    let targetFrame = 0;
-    let isTicking = false;
-    let lastTickTime = 0;
-    let lastRenderedFrame = -1;
-    let lastRenderedSourceFrame = -1;
-    let mobileCatchupRemainder = 0;
-    let mobileCatchupDirection = 0;
-    let pumpFrameQueue = function () {};
-    let maintainMobileFrameWindow = function () {};
+    // Animation state
+    let currentFrameF = 0;    // float (for desktop lerp)
+    let targetFrame   = 0;    // integer target driven by scroll
+    let rafId         = 0;    // non-zero when RAF is scheduled
+    let lastRenderedIdx = -1; // last index actually drawn
+    let lastRAFTime     = 0;
 
-    // Pad index to 3 digits (e.g. 0 -> "001")
-    function getFrameUrl(i) {
-      const num = String(i + 1).padStart(3, '0');
-      return FRAME_URL_PREFIX + num + FRAME_URL_SUFFIX;
-    }
-
-    // Resize canvas with devicePixelRatio for ultra-crisp Retina rendering
-    let dpr = 1;
+    // Canvas sizing
+    let dpr     = 1;
     let canvasW = 0;
     let canvasH = 0;
 
-    function resizeCanvas() {
-      const nextDpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1 : 2);
-      const rect = canvas.getBoundingClientRect();
-      const nextWidth = rect.width;
-      const nextHeight = rect.height;
-      const pixelWidth = Math.round(nextWidth * nextDpr);
-      const pixelHeight = Math.round(nextHeight * nextDpr);
+    // Pre-computed draw params (invalidated on resize)
+    let drawSx = 0, drawSy = 0, drawSw = SRC_W, drawSh = SRC_H;
 
-      if (nextWidth === canvasW && nextHeight === canvasH && nextDpr === dpr &&
-          canvas.width === pixelWidth && canvas.height === pixelHeight) return;
-
-      dpr = nextDpr;
-      canvasW = nextWidth;
-      canvasH = nextHeight;
-      canvas.width = pixelWidth;
-      canvas.height = pixelHeight;
-
-      // Re-render current frame after resize
-      if (lastRenderedFrame >= 0) {
-        renderImage(lastRenderedFrame, true);
-      }
+    function frameUrl(i) {
+      return FRAME_PREFIX + String(i + 1).padStart(3, '0') + FRAME_SUFFIX;
     }
 
-    // Draw image to canvas using cover fit (cropping out letterbox bars seamlessly)
-    function renderImage(frameIdx, force = false) {
-      const loadedFrame = getNearestLoadedFrame(frameIdx);
-      if (!loadedFrame) return;
+    // ── CANVAS RESIZE ──────────────────────────────────────────
+    function resizeCanvas() {
+      // On mobile, cap DPR at 1 to halve the number of pixels drawn
+      const nextDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2);
+      const rect    = canvas.getBoundingClientRect();
+      const nw = rect.width;
+      const nh = rect.height;
+      const pw = Math.round(nw * nextDpr);
+      const ph = Math.round(nh * nextDpr);
 
-      if (!force && loadedFrame.index === lastRenderedSourceFrame) {
-        lastRenderedFrame = frameIdx;
-        return;
-      }
-      const img = loadedFrame.image;
+      if (nw === canvasW && nh === canvasH && nextDpr === dpr &&
+          canvas.width === pw && canvas.height === ph) return;
 
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = isSmallScreen ? 'medium' : 'high';
+      dpr = nextDpr; canvasW = nw; canvasH = nh;
+      canvas.width  = pw;
+      canvas.height = ph;
 
-      // Crop to the visible area before drawing, avoiding off-canvas work on phones.
-      let sx = 0;
-      let sy = CROP_TOP;
-      let sw = SRC_W;
-      let sh = CROP_H;
+      // Recompute crop rect for cover-fit
+      computeDrawParams();
+
+      // Re-draw the last frame
+      if (lastRenderedIdx >= 0) drawFrame(lastRenderedIdx, true);
+    }
+
+    function computeDrawParams() {
+      // Cover-fit: find the largest sub-rect of the source that matches destRatio
       const destRatio = canvasW / canvasH;
-      const srcRatio = sw / sh;
-
+      const srcRatio  = SRC_W / SRC_H;
+      let sx = 0, sy = 0, sw = SRC_W, sh = SRC_H;
       if (destRatio < srcRatio) {
         sw = sh * destRatio;
         sx = (SRC_W - sw) / 2;
       } else {
         sh = sw / destRatio;
-        sy += (CROP_H - sh) / 2;
+        sy = (SRC_H - sh) / 2;
       }
-
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvasW, canvasH);
-      ctx.restore();
-
-      lastRenderedFrame = frameIdx;
-      lastRenderedSourceFrame = loadedFrame.index;
+      drawSx = sx; drawSy = sy; drawSw = sw; drawSh = sh;
     }
 
-    // Fallback: If requested frame is still caching, find nearest loaded frame
-    function getNearestLoadedFrame(targetIdx) {
-      if (isLoaded[targetIdx]) return { image: images[targetIdx], index: targetIdx };
-
-      let bestIdx = -1;
-      let minDiff = Infinity;
-      for (let i = 0; i < TOTAL_FRAMES; i++) {
-        if (isLoaded[i]) {
-          const diff = Math.abs(i - targetIdx);
-          if (diff < minDiff) {
-            minDiff = diff;
-            bestIdx = i;
-          }
-        }
+    // ── RENDERING ─────────────────────────────────────────────
+    // Find nearest loaded frame index (prefer same, then search outward)
+    function nearestLoaded(idx) {
+      if (isLoaded[idx]) return idx;
+      for (let d = 1; d < TOTAL_FRAMES; d++) {
+        const lo = idx - d, hi = idx + d;
+        if (lo >= 0 && isLoaded[lo]) return lo;
+        if (hi < TOTAL_FRAMES && isLoaded[hi]) return hi;
       }
-      return bestIdx !== -1 ? { image: images[bestIdx], index: bestIdx } : null;
+      return -1;
     }
 
-    function getFrameWindowCenter() {
-      if (isSmallScreen && Math.abs(targetFrame - currentFrame) > MOBILE_PRELOAD_RADIUS) {
-        return Math.round(currentFrame);
-      }
-      return Math.round(targetFrame);
+    function drawFrame(frameIdx, force) {
+      const src = nearestLoaded(frameIdx);
+      if (src < 0) return;            // nothing loaded yet
+      if (!force && src === lastRenderedIdx) return; // already shown
+
+      const img = images[src];
+      if (!img) return;
+
+      // Use pre-computed crop params; avoid save/restore overhead
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = isMobile ? 'low' : 'high';
+      ctx.drawImage(img, drawSx, drawSy, drawSw, drawSh, 0, 0, canvas.width, canvas.height);
+
+      lastRenderedIdx = src;
     }
 
-    // Step management based on scroll progress
+    // ── NARRATIVE STEPS ───────────────────────────────────────
     let activeStep = 1;
     function updateNarrativeSteps(progress) {
       let newStep = 1;
-      if (!isSmallScreen) {
-        if (progress >= 0.66) {
-          newStep = 3;
-        } else if (progress >= 0.30) {
-          newStep = 2;
-        }
+      if (!isMobile) {
+        if (progress >= 0.66)      newStep = 3;
+        else if (progress >= 0.30) newStep = 2;
       }
-
-      if (newStep !== activeStep) {
-        activeStep = newStep;
-        stepPanels.forEach(panel => {
-          const stepVal = parseInt(panel.dataset.step, 10);
-          if (stepVal === activeStep) {
-            panel.classList.add('is-active');
-          } else {
-            panel.classList.remove('is-active');
-          }
-        });
-      }
-
-      // Update Bottom Hairline Progress Bar
-      if (progressBar) {
-        progressBar.style.width = (progress * 100).toFixed(1) + '%';
-      }
+      if (newStep === activeStep) return;
+      activeStep = newStep;
+      stepPanels.forEach(function (panel) {
+        panel.classList.toggle('is-active', parseInt(panel.dataset.step, 10) === activeStep);
+      });
     }
 
-    // Buttery Smooth LERP animation loop
-    function tick(timestamp) {
-      const diff = targetFrame - currentFrame;
-      const elapsed = lastTickTime ? timestamp - lastTickTime : 16.67;
-      lastTickTime = timestamp;
+    function updateProgressBar(progress) {
+      if (progressBar) progressBar.style.width = (progress * 100).toFixed(1) + '%';
+    }
 
-      if (isSmallScreen) {
-        const targetIndex = Math.round(targetFrame);
-        const diffToTarget = targetIndex - currentFrame;
+    // ── ANIMATION LOOP ────────────────────────────────────────
+    function tick(ts) {
+      rafId = 0;
+      const target = targetFrame;
 
-        if (diffToTarget !== 0) {
-          const direction = Math.sign(diffToTarget);
-          let framesToAdvance = 1;
-
-          if (Math.abs(diffToTarget) > 1) {
-            if (direction !== mobileCatchupDirection) {
-              mobileCatchupRemainder = 0;
-              mobileCatchupDirection = direction;
-            }
-            mobileCatchupRemainder += 0.2;
-            if (mobileCatchupRemainder >= 1) {
-              framesToAdvance = 2;
-              mobileCatchupRemainder -= 1;
-            }
-          } else {
-            mobileCatchupRemainder = 0;
-            mobileCatchupDirection = 0;
-          }
-
-          let nextFrame = currentFrame + direction * Math.min(framesToAdvance, Math.abs(diffToTarget));
-          maintainMobileFrameWindow();
-          pumpFrameQueue();
-
-          if (!isLoaded[nextFrame] && framesToAdvance > 1) {
-            nextFrame = currentFrame + direction;
-          }
-          if (!isLoaded[nextFrame]) {
-            requestAnimationFrame(tick);
-            return;
-          }
-
-          currentFrame = nextFrame;
-          renderImage(currentFrame, true);
+      if (isMobile) {
+        // ── MOBILE: snap directly to the target frame ──────────
+        // If target is loaded, jump there immediately.
+        // If not, show the nearest loaded frame and keep ticking
+        // until the target becomes available.
+        const displayIdx = isLoaded[target] ? target : nearestLoaded(target);
+        if (displayIdx >= 0) {
+          drawFrame(displayIdx, false);
+          currentFrameF = displayIdx;
         }
-
-        updateNarrativeSteps(currentFrame / (TOTAL_FRAMES - 1));
-        if (currentFrame !== targetIndex) {
-          requestAnimationFrame(tick);
-        } else {
-          isTicking = false;
-        }
-        return;
-      }
-
-      if (Math.abs(diff) > 0.05) {
-        currentFrame += diff * (1 - Math.exp(-Math.max(elapsed, 1) / 65));
-        const frameToDraw = Math.min(Math.max(Math.round(currentFrame), 0), TOTAL_FRAMES - 1);
-        renderImage(frameToDraw);
-
-        const progress = currentFrame / (TOTAL_FRAMES - 1);
+        const progress = target / (TOTAL_FRAMES - 1);
         updateNarrativeSteps(progress);
+        updateProgressBar(progress);
 
-        requestAnimationFrame(tick);
+        // Keep ticking only if we haven't yet reached the exact target
+        if (displayIdx !== target) {
+          rafId = requestAnimationFrame(tick);
+        }
+
       } else {
-        currentFrame = targetFrame;
-        const frameToDraw = Math.min(Math.max(Math.round(currentFrame), 0), TOTAL_FRAMES - 1);
-        renderImage(frameToDraw);
+        // ── DESKTOP: exponential lerp for cinematic feel ───────
+        const elapsed = lastRAFTime ? Math.min(ts - lastRAFTime, 50) : 16.67;
+        lastRAFTime = ts;
 
-        const progress = currentFrame / (TOTAL_FRAMES - 1);
-        updateNarrativeSteps(progress);
-        isTicking = false;
+        const diff = target - currentFrameF;
+        if (Math.abs(diff) > 0.05) {
+          currentFrameF += diff * (1 - Math.exp(-elapsed / 65));
+          const fIdx = Math.min(Math.max(Math.round(currentFrameF), 0), TOTAL_FRAMES - 1);
+          drawFrame(fIdx, false);
+          const progress = currentFrameF / (TOTAL_FRAMES - 1);
+          updateNarrativeSteps(progress);
+          updateProgressBar(progress);
+          rafId = requestAnimationFrame(tick);
+        } else {
+          currentFrameF = target;
+          const fIdx = Math.min(Math.max(Math.round(currentFrameF), 0), TOTAL_FRAMES - 1);
+          drawFrame(fIdx, false);
+          const progress = currentFrameF / (TOTAL_FRAMES - 1);
+          updateNarrativeSteps(progress);
+          updateProgressBar(progress);
+        }
       }
     }
 
-    function requestTick() {
-      if (!isTicking) {
-        isTicking = true;
-        lastTickTime = 0;
-        requestAnimationFrame(tick);
+    function scheduleTick() {
+      if (!rafId) {
+        lastRAFTime = 0;
+        rafId = requestAnimationFrame(tick);
       }
     }
 
-    // Calculate scroll fraction inside hero track
+    // ── SCROLL HANDLER ────────────────────────────────────────
     function onScroll() {
       if (!heroTrack) return;
-      const rect = heroTrack.getBoundingClientRect();
+      const rect        = heroTrack.getBoundingClientRect();
       const trackHeight = heroTrack.offsetHeight;
-      const winHeight = window.innerHeight;
-
-      // Scroll progress through the track (0 at top, 1 at bottom of pin)
-      const scrolledPast = -rect.top;
-      const maxScroll = trackHeight - winHeight;
-
+      const winHeight   = window.innerHeight;
+      const maxScroll   = trackHeight - winHeight;
       if (maxScroll <= 0) return;
 
-      const progress = Math.min(Math.max(scrolledPast / maxScroll, 0), 1);
-      targetFrame = progress * (TOTAL_FRAMES - 1);
+      const scrolledPast = -rect.top;
+      const progress     = Math.min(Math.max(scrolledPast / maxScroll, 0), 1);
+      const newTarget    = Math.round(progress * (TOTAL_FRAMES - 1));
 
-      maintainMobileFrameWindow();
-      pumpFrameQueue();
-      requestTick();
+      if (newTarget !== targetFrame) {
+        targetFrame = newTarget;
+        pumpQueue();     // ensure frames around new target are loading
+        scheduleTick();
+      }
     }
 
-    // Smart Prioritized Loading Pipeline
-    function preloadFrames() {
-      // Step 1: Immediately load Frame 1 for zero-lag initial impression
-      const firstImg = new Image();
-      firstImg.decoding = 'async';
-      firstImg.src = getFrameUrl(0);
-      firstImg.onload = function () {
-        images[0] = firstImg;
-        isLoaded[0] = true;
-        hasLoaded[0] = true;
+    // ── PRELOADING ────────────────────────────────────────────
+    // On mobile keep ALL 200 frames in memory (total ~8-9 MB – acceptable).
+    // We load them in priority order: first 40 frames, then every-5th keyframe,
+    // then everything else. Concurrency is higher on mobile to fill the cache fast.
+    const MAX_CONCURRENT = isMobile ? 6 : 8;
+
+    // On mobile a much larger look-ahead so fast scrolls are always covered.
+    const LOOKAHEAD = isMobile ? 60 : 30;
+
+    const queue      = [];
+    const enqueued   = new Uint8Array(TOTAL_FRAMES);
+    const isLoading  = new Uint8Array(TOTAL_FRAMES);
+    let activeReqs   = 0;
+    let pumpQueue    = function () {};   // forward declaration
+
+    function enqueueFrame(i) {
+      if (enqueued[i] || isLoaded[i] || isLoading[i]) return;
+      enqueued[i] = 1;
+      queue.push(i);
+    }
+
+    function buildInitialQueue() {
+      // Priority A – first 40 frames (user sees these first)
+      for (let i = 0; i < Math.min(40, TOTAL_FRAMES); i++) enqueueFrame(i);
+      // Priority B – every 5th frame (keyframe skeleton for the rest of the animation)
+      for (let i = 40; i < TOTAL_FRAMES; i += 5) enqueueFrame(i);
+      // Priority C – all remaining frames
+      for (let i = 1; i < TOTAL_FRAMES; i++) enqueueFrame(i);
+    }
+
+    // Sort the front of the queue so frames closest to the current target load first
+    function reorderQueue() {
+      const center = targetFrame;
+      queue.sort(function (a, b) {
+        return Math.abs(a - center) - Math.abs(b - center);
+      });
+    }
+
+    // Use ImageBitmap for off-main-thread decode where supported
+    const supportsImageBitmap = (typeof createImageBitmap === 'function');
+
+    function loadFrame(idx) {
+      if (isLoaded[idx] || isLoading[idx]) return;
+      isLoading[idx] = 1;
+      activeReqs++;
+
+      if (supportsImageBitmap) {
+        // Fetch → blob → createImageBitmap (decoded off main thread)
+        fetch(frameUrl(idx))
+          .then(function (r) { return r.blob(); })
+          .then(function (blob) { return createImageBitmap(blob); })
+          .then(function (bmp) {
+            images[idx]   = bmp;
+            isLoaded[idx] = 1;
+            onFrameReady(idx);
+          })
+          .catch(function () {
+            // Fallback to plain Image if fetch/createImageBitmap fails
+            loadViaImage(idx, true);
+          });
+      } else {
+        loadViaImage(idx, false);
+      }
+    }
+
+    function loadViaImage(idx, alreadyCounted) {
+      if (!alreadyCounted) {
+        isLoading[idx] = 1;
+        activeReqs++;
+      }
+      const img  = new Image();
+      img.decoding = 'async';
+      img.src = frameUrl(idx);
+      img.onload  = function () { images[idx] = img; isLoaded[idx] = 1; onFrameReady(idx); };
+      img.onerror = function () { isLoading[idx] = 0; activeReqs--; pumpQueue(); };
+    }
+
+    function onFrameReady(idx) {
+      isLoading[idx] = 0;
+      activeReqs--;
+
+      if (!hasEverLoaded[idx]) {
+        hasEverLoaded[idx] = 1;
         loadedCount++;
-        resizeCanvas();
-        renderImage(0);
-      };
-
-      // Step 2: Queue batches
-      // Priority A: Frames 1 to 30 (initial scrub)
-      // Priority B: Keyframes (every 5th frame up to 250)
-      // Priority C: All remaining frames
-      const queue = [];
-      const enqueued = new Set([0]);
-      const isLoading = new Array(TOTAL_FRAMES).fill(false);
-      const frameStep = 1;
-      const totalLoadableFrames = Math.ceil(TOTAL_FRAMES / frameStep);
-      let lastTrimCenter = -1;
-
-      for (let i = frameStep; i <= 35; i += frameStep) {
-        if (!enqueued.has(i)) {
-          queue.push(i);
-          enqueued.add(i);
-        }
       }
 
-      for (let i = 40; i < TOTAL_FRAMES; i += 5) {
-        if (i % frameStep === 0 && !enqueued.has(i)) {
-          queue.push(i);
-          enqueued.add(i);
-        }
+      // Update preload progress indicator
+      if (preloadLine) {
+        const pct = (loadedCount / TOTAL_FRAMES) * 100;
+        preloadLine.style.width = pct + '%';
+        if (loadedCount >= 40) preloadLine.classList.add('loaded');
       }
 
-      for (let i = frameStep; i < TOTAL_FRAMES; i += frameStep) {
-        if (!enqueued.has(i)) {
-          queue.push(i);
-          enqueued.add(i);
-        }
+      // Re-draw if this frame is what the user is currently waiting for
+      const tgt = targetFrame;
+      if (idx === tgt || (nearestLoaded(tgt) === idx)) {
+        drawFrame(idx, true);
       }
 
-      // Concurrency controller: 8 parallel image downloads
-      let activeRequests = 0;
-      const MAX_CONCURRENT = isSmallScreen ? 4 : 8;
-
-      function trimMobileFrameCache() {
-        if (!isSmallScreen) return;
-
-        const frameWindowCenter = getFrameWindowCenter();
-        if (lastTrimCenter >= 0 && Math.abs(frameWindowCenter - lastTrimCenter) < MOBILE_PRELOAD_RADIUS / 4) return;
-        lastTrimCenter = frameWindowCenter;
-
-        for (let i = 1; i < TOTAL_FRAMES; i++) {
-          if (!isLoaded[i] || Math.abs(i - frameWindowCenter) <= MOBILE_PRELOAD_RADIUS) continue;
-
-          images[i] = null;
-          isLoaded[i] = false;
-          if (i % frameStep === 0 && !isLoading[i] && !queue.includes(i)) {
-            queue.push(i);
-          }
-        }
-      }
-
-      function pumpQueue() {
-        while (activeRequests < MAX_CONCURRENT && queue.length > 0) {
-          let queueIndex = 0;
-          if (isSmallScreen) {
-            let nearestDistance = Infinity;
-            const desiredFrame = getFrameWindowCenter();
-            queue.forEach(function (frameIndex, index) {
-              const distance = Math.abs(frameIndex - desiredFrame);
-              if (distance < nearestDistance) {
-                nearestDistance = distance;
-                queueIndex = index;
-              }
-            });
-            if (nearestDistance > MOBILE_PRELOAD_RADIUS) break;
-          }
-          const idx = queue.splice(queueIndex, 1)[0];
-          activeRequests++;
-          isLoading[idx] = true;
-
-          const img = new Image();
-          img.decoding = 'async';
-          img.src = getFrameUrl(idx);
-          img.onload = function () {
-            images[idx] = img;
-            isLoaded[idx] = true;
-            isLoading[idx] = false;
-            if (!hasLoaded[idx]) {
-              hasLoaded[idx] = true;
-              loadedCount++;
-            }
-            activeRequests--;
-
-            if (preloadLine) {
-              const pct = (loadedCount / totalLoadableFrames) * 100;
-              preloadLine.style.width = pct + '%';
-              if (loadedCount >= 30) {
-                preloadLine.classList.add('loaded');
-              }
-            }
-
-            // If the user is currently looking at or near this frame, re-render immediately
-            if (Math.abs(currentFrame - idx) <= frameStep || lastRenderedFrame < 0) {
-              renderImage(idx);
-            }
-
-            trimMobileFrameCache();
-            pumpQueue();
-          };
-          img.onerror = function () {
-            isLoading[idx] = false;
-            activeRequests--;
-            pumpQueue();
-          };
-        }
-      }
-
-      pumpFrameQueue = pumpQueue;
-      maintainMobileFrameWindow = trimMobileFrameCache;
       pumpQueue();
     }
 
+    function _pumpQueue() {
+      // Reorder so nearest-to-target loads first (do this lazily, not every call)
+      if (queue.length > 0 && activeReqs === 0) reorderQueue();
 
+      while (activeReqs < MAX_CONCURRENT && queue.length > 0) {
+        const idx = queue.shift();
+        if (isLoaded[idx] || isLoading[idx]) continue;  // skip if already done
+        loadFrame(idx);
+      }
+    }
+    pumpQueue = _pumpQueue;
 
-    // Window events
+    function preloadFrames() {
+      buildInitialQueue();
+      pumpQueue();
+    }
+
+    // ── WINDOW EVENTS ─────────────────────────────────────────
     const heroStage = document.getElementById('hero-stage');
     if (heroStage && 'ResizeObserver' in window) {
       new ResizeObserver(resizeCanvas).observe(heroStage);
@@ -654,7 +580,7 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Initial run
+    // ── BOOTSTRAP ─────────────────────────────────────────────
     resizeCanvas();
     preloadFrames();
     onScroll();
