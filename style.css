@@ -540,11 +540,11 @@ button {
 }
 
 /* ============================================================
-   HERO PINNED SCROLL EXPERIENCE (250-Frame Canvas Engine)
+  HERO PINNED SCROLL EXPERIENCE (200-Frame Canvas Engine)
 ============================================================ */
 .hero-scroll-track {
   position: relative;
-  height: 350vh; /* Smooth, natural scrub distance across 250 frames */
+  height: 260vh; /* Preserve frame density with a shorter 200-frame sequence */
   background: #060507;
   color: #FFFDF9;
 }
@@ -1624,7 +1624,7 @@ button {
 
   /* Hero Scroll Track Tablet */
   .hero-scroll-track {
-    height: 320vh;
+    height: 240vh;
   }
   .hero-scrim-panel {
     display: none;
@@ -1694,7 +1694,7 @@ button {
 
   /* Hero Scroll Track Mobile */
   .hero-scroll-track {
-    height: 280vh;
+    height: 210vh;
   }
   .hero-sticky-stage {
     height: 100vh;

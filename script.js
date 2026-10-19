@@ -239,7 +239,7 @@
     });
   });
 
-  // ── HERO CANVAS SCROLL SEQUENCE ENGINE (250 Frames) ────────
+  // ── HERO CANVAS SCROLL SEQUENCE ENGINE (200 Frames) ────────
   (function initHeroScrollEngine() {
     const canvas = document.getElementById('hero-canvas');
     if (!canvas) return;
@@ -252,7 +252,7 @@
     const preloadLine = document.getElementById('hero-preload-line');
     const stepPanels = document.querySelectorAll('.hero-step-panel');
 
-    const TOTAL_FRAMES = 270;
+    const TOTAL_FRAMES = 200;
     const FRAME_URL_PREFIX = 'images/hero-frames/ezgif-frame-';
     const FRAME_URL_SUFFIX = '.jpg';
     const isSmallScreen = window.matchMedia('(max-width: 640px)').matches;
